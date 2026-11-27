@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "nitida-tables/table",
+	"title": "Nitida Table",
+	"category": "widgets",
+	"icon": "editor-table",
+	"description": "Show a table from Nitida Tables. Responsive, sortable and searchable.",
+	"keywords": [ "table", "tablepress", "csv", "data", "responsive" ],
+	"textdomain": "nitida-tables",
+	"attributes": {
+		"id": { "type": "number", "default": 0 }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./editor.css",
+	"style": "nitida-tables",
+	"viewScript": "nitida-tables"
+}

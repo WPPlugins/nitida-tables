@@ -1,0 +1,3842 @@
+# Copyright (C) 2026 Nitida
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Nitida Tables 1.1.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/p\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-26T09:50:20+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: nitida-tables\n"
+
+#. Plugin Name of the plugin
+#: nitida-tables.php
+#: includes/class-admin.php:207
+#: includes/class-admin.php:208
+msgid "Nitida Tables"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: nitida-tables.php
+msgid "https://wordpress.org/plugins/nitida-tables/"
+msgstr ""
+
+#. Description of the plugin
+#: nitida-tables.php
+msgid "Lightweight, mobile-first tables. Rows turn into readable cards on phones, with instant search, sorting, revisions and a fast spreadsheet-style editor. Imports from TablePress, CSV, Excel and HTML."
+msgstr ""
+
+#. Author of the plugin
+#: nitida-tables.php
+msgid "Nitida"
+msgstr ""
+
+#. Author URI of the plugin
+#: nitida-tables.php
+msgid "https://getnitida.com/"
+msgstr ""
+
+#: includes/admin/class-list-screen.php:57
+#: includes/admin/class-list-screen.php:129
+#: includes/class-admin.php:212
+#: includes/class-admin.php:609
+#: blocks/table/index.js:95
+msgid "Import"
+msgstr ""
+
+#: includes/admin/class-list-screen.php:58
+#: includes/class-admin.php:211
+msgid "Add new"
+msgstr ""
+
+#: includes/admin/class-list-screen.php:59
+#: includes/class-admin.php:857
+#: includes/class-plugin.php:56
+#: includes/class-store.php:331
+msgid "Tables"
+msgstr ""
+
+#. translators: 1: number of tables, 2: number of tables used in posts, 3: number of tables not used
+#: includes/admin/class-list-screen.php:90
+#, php-format
+msgid "%1$s, %2$s used in posts, %3$s not used"
+msgstr ""
+
+#. translators: 1: number of tables, 2: number of tables used in posts, 3: number of tables not used
+#. translators: %d: number of tables
+#: includes/admin/class-list-screen.php:90
+#: includes/admin/class-list-screen.php:159
+#: assets/admin/list.js:65
+#, php-format,js-format
+msgid "%d table"
+msgid_plural "%d tables"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/class-list-screen.php:106
+#: includes/class-migrate-admin.php:364
+msgid "Select all"
+msgstr ""
+
+#: includes/admin/class-list-screen.php:106
+msgid "Select all shown tables"
+msgstr ""
+
+#: includes/admin/class-list-screen.php:107
+#: includes/admin/class-list-screen.php:154
+#: includes/class-admin.php:634
+#: includes/class-admin.php:1080
+#: includes/class-templates.php:135
+msgid "Name"
+msgstr ""
+
+#: includes/admin/class-list-screen.php:108
+#: includes/admin/class-list-screen.php:155
+#: includes/admin/class-list-screen.php:226
+#: includes/class-admin.php:634
+#: includes/class-migrate-admin.php:365
+#: includes/class-templates.php:283
+msgid "Size"
+msgstr ""
+
+#: includes/admin/class-list-screen.php:109
+#: includes/admin/class-list-screen.php:228
+#: includes/class-admin.php:1094
+#: includes/class-migrate-admin.php:365
+msgid "Used in"
+msgstr ""
+
+#: includes/admin/class-list-screen.php:110
+#: includes/admin/class-list-screen.php:153
+#: includes/admin/class-list-screen.php:245
+msgid "Last modified"
+msgstr ""
+
+#: includes/admin/class-list-screen.php:111
+msgid "Actions"
+msgstr ""
+
+#: includes/admin/class-list-screen.php:119
+msgid "No tables match your search or filter."
+msgstr ""
+
+#: includes/admin/class-list-screen.php:119
+msgid "Clear search and filters"
+msgstr ""
+
+#: includes/admin/class-list-screen.php:127
+#: includes/admin/class-list-screen.php:129
+msgid "Create your first table"
+msgstr ""
+
+#: includes/admin/class-list-screen.php:128
+msgid "Tables are edited like a spreadsheet and turn into readable cards on phones. Start from scratch or bring your data from a file or TablePress."
+msgstr ""
+
+#. translators: %d: number of tables
+#: includes/admin/class-list-screen.php:132
+#, php-format
+msgid "We found %d table made with another plugin."
+msgid_plural "We found %d tables made with other plugins."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of tables
+#: includes/admin/class-list-screen.php:132
+#: includes/class-migrate-admin.php:66
+msgid "Open the migration assistant"
+msgstr ""
+
+#: includes/admin/class-list-screen.php:140
+#: includes/admin/class-new-screen.php:213
+msgid "All"
+msgstr ""
+
+#: includes/admin/class-list-screen.php:141
+msgid "Used in posts"
+msgstr ""
+
+#: includes/admin/class-list-screen.php:142
+#: includes/admin/class-list-screen.php:241
+msgid "Not used"
+msgstr ""
+
+#: includes/admin/class-list-screen.php:143
+msgid "Recently edited"
+msgstr ""
+
+#: includes/admin/class-list-screen.php:146
+msgid "Search tables"
+msgstr ""
+
+#: includes/admin/class-list-screen.php:146
+msgid "Search by name or number"
+msgstr ""
+
+#: includes/admin/class-list-screen.php:147
+msgid "Filter tables"
+msgstr ""
+
+#: includes/admin/class-list-screen.php:152
+#: includes/class-renderer.php:415
+msgid "Sort by"
+msgstr ""
+
+#: includes/admin/class-list-screen.php:156
+#: assets/admin/editor.js:28
+msgid "Number"
+msgstr ""
+
+#: includes/admin/class-list-screen.php:168
+msgid "Download JSON backup"
+msgstr ""
+
+#: includes/admin/class-list-screen.php:169
+#: includes/admin/class-list-screen.php:173
+#: includes/admin/class-list-screen.php:263
+msgid "Move to trash"
+msgstr ""
+
+#: includes/admin/class-list-screen.php:170
+msgid "Clear selection"
+msgstr ""
+
+#: includes/admin/class-list-screen.php:174
+#: includes/class-admin.php:1064
+#: blocks/table/index.js:96
+msgid "Cancel"
+msgstr ""
+
+#. translators: %d: table number
+#: includes/admin/class-list-screen.php:190
+#: includes/admin/class-list-screen.php:236
+#: includes/class-admin.php:194
+#: includes/class-admin.php:1038
+#: includes/class-migrate-admin.php:372
+#: assets/admin/editor.js:1104
+#: blocks/table/index.js:46
+msgid "(untitled)"
+msgstr ""
+
+#. translators: %s: table name
+#: includes/admin/class-list-screen.php:201
+#, php-format
+msgid "Select %s"
+msgstr ""
+
+#. translators: 1: number of rows, 2: number of columns
+#: includes/admin/class-list-screen.php:225
+#: includes/class-admin.php:637
+#, php-format
+msgid "%1$d rows, %2$d columns"
+msgstr ""
+
+#. translators: %d: number of posts
+#: includes/admin/class-list-screen.php:231
+#, php-format
+msgid "%d post"
+msgid_plural "%d posts"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: table name
+#: includes/admin/class-list-screen.php:248
+#, php-format
+msgid "Copy shortcode of %s"
+msgstr ""
+
+#. translators: %s: table name
+#: includes/admin/class-list-screen.php:250
+#, php-format
+msgid "More actions for %s"
+msgstr ""
+
+#: includes/admin/class-list-screen.php:252
+msgid "Edit"
+msgstr ""
+
+#. translators: %d: Nitida table number
+#: includes/admin/class-list-screen.php:253
+#: includes/class-migrate-admin.php:397
+#: assets/admin/editor.js:43
+msgid "Copied"
+msgstr ""
+
+#: includes/admin/class-list-screen.php:256
+msgid "Duplicate"
+msgstr ""
+
+#: includes/admin/class-list-screen.php:257
+msgid "Download CSV"
+msgstr ""
+
+#: includes/admin/class-list-screen.php:258
+msgid "Download JSON"
+msgstr ""
+
+#. translators: %d: number of posts that use the table
+#: includes/admin/class-list-screen.php:261
+#, php-format
+msgid "This table is used in %d post. Move it to the trash anyway?"
+msgid_plural "This table is used in %d posts. Move it to the trash anyway?"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/class-list-screen.php:262
+msgid "Move this table to the trash?"
+msgstr ""
+
+#: includes/admin/class-new-screen.php:33
+#: includes/class-admin.php:90
+#: includes/class-admin.php:97
+#: includes/class-admin.php:550
+#: includes/class-admin.php:932
+msgid "You do not have permission to do this."
+msgstr ""
+
+#: includes/admin/class-new-screen.php:39
+msgid "That template was not found."
+msgstr ""
+
+#: includes/admin/class-new-screen.php:43
+#: includes/class-admin.php:382
+#: includes/class-admin.php:700
+#: includes/class-migrate.php:184
+msgid "The table could not be created."
+msgstr ""
+
+#: includes/admin/class-new-screen.php:51
+msgid "Table created. Replace the sample content with your own."
+msgstr ""
+
+#: includes/admin/class-new-screen.php:79
+#: includes/admin/class-upgrade-screen.php:113
+msgid "Pro"
+msgstr ""
+
+#. translators: %s: Rows or Columns
+#: includes/admin/class-new-screen.php:95
+#, php-format
+msgid "Fewer: %s"
+msgstr ""
+
+#. translators: %s: Rows or Columns
+#: includes/admin/class-new-screen.php:97
+#, php-format
+msgid "More: %s"
+msgstr ""
+
+#: includes/admin/class-new-screen.php:119
+msgid "See it live"
+msgstr ""
+
+#: includes/admin/class-new-screen.php:119
+#: includes/admin/class-upgrade-screen.php:79
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: includes/admin/class-new-screen.php:121
+#: includes/class-migrate-admin.php:419
+msgid "Learn about Pro"
+msgstr ""
+
+#: includes/admin/class-new-screen.php:148
+msgid "How would you like to start? You can change everything in the editor afterwards."
+msgstr ""
+
+#: includes/admin/class-new-screen.php:150
+#: includes/admin/class-new-screen.php:174
+msgid "Blank table"
+msgstr ""
+
+#: includes/admin/class-new-screen.php:150
+msgid "Pick the size and fill it in yourself."
+msgstr ""
+
+#: includes/admin/class-new-screen.php:151
+#: includes/admin/class-new-screen.php:190
+msgid "Paste a table"
+msgstr ""
+
+#: includes/admin/class-new-screen.php:151
+msgid "Copy from a web page, Excel or Google Sheets."
+msgstr ""
+
+#: includes/admin/class-new-screen.php:152
+msgid "Import a file"
+msgstr ""
+
+#: includes/admin/class-new-screen.php:152
+msgid "Bring in a CSV, Excel or JSON file."
+msgstr ""
+
+#: includes/admin/class-new-screen.php:153
+#: includes/admin/class-new-screen.php:211
+msgid "Start from a template"
+msgstr ""
+
+#: includes/admin/class-new-screen.php:153
+msgid "Pricing, schedules, contacts and more."
+msgstr ""
+
+#: includes/admin/class-new-screen.php:155
+msgid "Connect Google Sheets or a URL"
+msgstr ""
+
+#: includes/admin/class-new-screen.php:155
+msgid "Keep a table in sync with live data."
+msgstr ""
+
+#. translators: %d: number of tables
+#: includes/admin/class-new-screen.php:157
+#, php-format
+msgid "%d table found"
+msgid_plural "%d tables found"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of tables
+#: includes/admin/class-new-screen.php:158
+msgid "Move from another plugin"
+msgstr ""
+
+#. translators: %d: number of tables
+#: includes/admin/class-new-screen.php:158
+msgid "Copy your existing tables over in a few clicks."
+msgstr ""
+
+#: includes/admin/class-new-screen.php:178
+#: includes/admin/class-new-screen.php:201
+#: includes/admin/class-new-screen.php:229
+#: includes/class-admin.php:622
+msgid "Table name"
+msgstr ""
+
+#: includes/admin/class-new-screen.php:178
+#: includes/admin/class-new-screen.php:201
+msgid "For example: Pricing plans"
+msgstr ""
+
+#: includes/admin/class-new-screen.php:180
+msgid "Rows"
+msgstr ""
+
+#: includes/admin/class-new-screen.php:181
+msgid "Columns"
+msgstr ""
+
+#: includes/admin/class-new-screen.php:183
+msgid "The first row is the header row. You can add, move and remove rows and columns in the editor."
+msgstr ""
+
+#: includes/admin/class-new-screen.php:184
+#: includes/admin/class-new-screen.php:202
+#: includes/class-admin.php:627
+msgid "Create table"
+msgstr ""
+
+#: includes/admin/class-new-screen.php:195
+msgid "Paste here"
+msgstr ""
+
+#: includes/admin/class-new-screen.php:196
+#: includes/class-admin.php:166
+msgid "Copy a table from a web page, Excel, Google Sheets or Word and paste it here. CSV text, an HTML table or JSON also work."
+msgstr ""
+
+#: includes/admin/class-new-screen.php:212
+msgid "Filter templates"
+msgstr ""
+
+#. translators: %s: template name
+#: includes/admin/class-new-screen.php:232
+#, php-format
+msgid "Use template: %s"
+msgstr ""
+
+#. translators: %s: template name
+#: includes/admin/class-new-screen.php:232
+msgid "Use template"
+msgstr ""
+
+#: includes/admin/class-new-screen.php:238
+msgid "More templates, such as a product catalog with filters or a KPI table with a chart, come with Nitida Tables Pro, a separate plugin."
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:22
+msgid "Always current"
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:22
+msgid "Tables refresh themselves from Google Sheets, a CSV or JSON address, or a web page."
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:23
+msgid "Readable everywhere"
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:23
+msgid "Comparison tables and your existing WordPress table blocks turn into cards on phones."
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:24
+msgid "Easy to find and reuse"
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:24
+msgid "Structured data for search engines and AI, filters, charts and downloads for your visitors."
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:31
+msgid "Self-updating tables"
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:31
+msgid "Connect a table to Google Sheets, a CSV or JSON address, or a table on a web page. Match columns, pick a key column, and review every change before it goes live. Schedules and e-mail alerts included."
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:32
+msgid "Comparison tables"
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:32
+msgid "Products as columns with a highlighted pick and a badge. Yes/no cells become accessible icons, the last row becomes link buttons, and on phones visitors switch between products one at a time."
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:33
+msgid "WordPress table blocks as cards"
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:33
+msgid "Wide table blocks already in your posts become readable cards on phones, with search and sorting, without editing a post. Convert them into Nitida tables in bulk when you are ready; every post can be undone."
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:34
+#: includes/admin/class-upgrade-screen.php:55
+msgid "SEO and AI pack"
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:34
+msgid "A link for every row, Dataset structured data, public Markdown, JSON and CSV versions of a table, and a \"Last updated\" line."
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:35
+msgid "Filters, pages and huge tables"
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:35
+msgid "List, number range and date filters, sticky header and first column, pagination, and rows loaded from the server so very large tables stay fast."
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:36
+msgid "Charts and visitor downloads"
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:36
+msgid "Bar, line and pie charts drawn on the server, and buttons that let visitors download CSV or Excel, print or copy a table."
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:37
+msgid "Ratings, badges and totals"
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:37
+msgid "Star ratings, colored status badges, yes and no icons, and a totals row that follows the search and the filters."
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:38
+msgid "Row groups and directory search"
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:38
+msgid "Collapsible row groups, an A-Z index, tables that show rows only after a search, and links that share a search."
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:39
+msgid "Ready-made Pro templates"
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:39
+msgid "Start from a product catalog with filters, a release history with status colors, a KPI table with a chart, or a comparison and pricing table."
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:40
+msgid "Team approval and scheduled versions"
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:40
+msgid "Edits can wait for approval, versions can be scheduled, and you can compare versions and read an activity log."
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:47
+msgid "Cards on phones, instant search and sorting"
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:48
+msgid "Spreadsheet-style editor, live preview and revisions"
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:49
+msgid "Import from CSV, Excel, HTML and TablePress, migration assistant"
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:50
+msgid "Block, Elementor widget and shortcode"
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:51
+msgid "Self-updating tables from Google Sheets, CSV, JSON or a web page"
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:52
+msgid "Review changes before they are published"
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:53
+msgid "Comparison table layout"
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:54
+msgid "WordPress table blocks as cards, bulk conversion"
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:56
+msgid "Filters, pagination, server-side loading"
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:57
+msgid "Charts, visitor downloads, print and copy"
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:58
+msgid "Star ratings, badges, yes and no icons, totals row"
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:59
+msgid "Row groups, A-Z index, directory mode, shareable search links"
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:60
+msgid "Team approval, scheduled versions, activity log"
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:67
+msgid "Can I get my money back?"
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:67
+msgid "Yes. Every purchase has a 14-day money-back guarantee. If Pro is not right for you, ask within 14 days and you get a full refund."
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:68
+msgid "How do renewals work?"
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:68
+msgid "Yearly licenses renew once a year. Updates and support need an active license. A lifetime license does not renew."
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:69
+msgid "What happens to my tables if Pro expires?"
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:69
+msgid "Your tables stay exactly where they are and keep working with the free plugin. Pro features such as automatic updates, filters and charts stop until you renew."
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:70
+msgid "Do I still need the free plugin?"
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:70
+msgid "Yes. Nitida Tables Pro adds features to Nitida Tables, so keep both active."
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:84
+#: includes/class-admin.php:321
+#: includes/class-admin.php:726
+#: includes/class-migrate-admin.php:216
+msgid "You do not have permission to access this page."
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:87
+#: includes/class-core-notice.php:129
+#: includes/class-upsell.php:251
+#: includes/class-upsell.php:278
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:91
+msgid "Nitida Tables Pro"
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:92
+msgid "Tables that keep themselves up to date"
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:93
+msgid "Connect a table to a spreadsheet once. Pro fetches the new data, shows you what changed and publishes it when you approve. Your tables stay readable on phones, easy for search engines and AI to read, and useful for your visitors."
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:94
+#: includes/admin/class-upgrade-screen.php:155
+msgid "Get Nitida Tables Pro"
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:94
+msgid "See prices"
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:95
+msgid "14-day money-back guarantee."
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:105
+msgid "What you get"
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:112
+msgid "Free and Pro"
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:113
+msgid "Features in Nitida Tables and Nitida Tables Pro"
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:113
+#: includes/class-templates.php:120
+msgid "Feature"
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:113
+msgid "Free"
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:114
+msgid "Included"
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:115
+msgid "Not included"
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:123
+#: includes/class-templates.php:26
+msgid "Pricing"
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:124
+msgid "Yearly licenses include updates and support. Every purchase has a 14-day money-back guarantee."
+msgstr ""
+
+#. translators: %d: number of sites
+#: includes/admin/class-upgrade-screen.php:128
+#: includes/admin/class-upgrade-screen.php:138
+#, php-format
+msgid "%d site"
+msgid_plural "%d sites"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/class-upgrade-screen.php:130
+msgid "per year"
+msgstr ""
+
+#. translators: %s: for example "5 sites"
+#: includes/admin/class-upgrade-screen.php:132
+#, php-format
+msgid "Choose %s"
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:139
+msgid "Lifetime"
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:139
+msgid "one time"
+msgstr ""
+
+#. translators: %d: number of buyers
+#: includes/admin/class-upgrade-screen.php:142
+#, php-format
+msgid "For the first %d buyers. No renewals."
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:144
+msgid "Get the lifetime license"
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:148
+msgid "Questions"
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:155
+msgid "Ready when you are"
+msgstr ""
+
+#: includes/admin/class-upgrade-screen.php:155
+msgid "Your tables and settings stay as they are. Pro adds features to the plugin you already use."
+msgstr ""
+
+#: includes/class-admin.php:71
+msgid "Just now"
+msgstr ""
+
+#: includes/class-admin.php:100
+#: includes/class-admin.php:935
+msgid "Your session has expired. Reload the page and try again."
+msgstr ""
+
+#. translators: %s: upload limit of this server, for example "2 MB"
+#: includes/class-admin.php:133
+#, php-format
+msgid "The file is larger than the upload limit of this server (%s)."
+msgstr ""
+
+#: includes/class-admin.php:136
+#: includes/class-admin.php:979
+msgid "The file could not be uploaded."
+msgstr ""
+
+#: includes/class-admin.php:139
+#: includes/class-importer.php:390
+msgid "The file is larger than 5 MB."
+msgstr ""
+
+#: includes/class-admin.php:144
+#: includes/class-importer.php:394
+msgid "Unsupported file type. Use CSV, TSV, XLSX, HTML or JSON."
+msgstr ""
+
+#: includes/class-admin.php:147
+#: includes/class-admin.php:157
+#: includes/class-admin.php:176
+#: includes/class-admin.php:714
+msgid "The importer is not available."
+msgstr ""
+
+#: includes/class-admin.php:210
+#: includes/class-admin.php:352
+#: includes/class-admin.php:609
+#: includes/class-admin.php:739
+#: includes/class-admin.php:1026
+#: includes/class-admin.php:1039
+msgid "All tables"
+msgstr ""
+
+#: includes/class-admin.php:211
+#: includes/class-admin.php:352
+msgid "Add new table"
+msgstr ""
+
+#: includes/class-admin.php:213
+msgid "Nitida Tables settings"
+msgstr ""
+
+#: includes/class-admin.php:213
+#: includes/class-admin.php:739
+msgid "Settings"
+msgstr ""
+
+#. translators: %d: column number
+#: includes/class-admin.php:374
+#, php-format
+msgid "Column %d"
+msgstr ""
+
+#: includes/class-admin.php:379
+msgid "New table"
+msgstr ""
+
+#: includes/class-admin.php:385
+msgid "Table created."
+msgstr ""
+
+#: includes/class-admin.php:398
+msgid "Table duplicated."
+msgstr ""
+
+#: includes/class-admin.php:401
+msgid "The table could not be duplicated."
+msgstr ""
+
+#: includes/class-admin.php:409
+msgid "Table moved to the trash."
+msgstr ""
+
+#: includes/class-admin.php:411
+msgid "The table could not be moved to the trash."
+msgstr ""
+
+#: includes/class-admin.php:422
+msgid "Select at least one table first."
+msgstr ""
+
+#. translators: %d: number of tables
+#: includes/class-admin.php:431
+#, php-format
+msgid "%d table moved to the trash."
+msgid_plural "%d tables moved to the trash."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of tables
+#: includes/class-admin.php:431
+msgid "The tables could not be moved to the trash."
+msgstr ""
+
+#: includes/class-admin.php:441
+#: includes/class-rest.php:87
+#: includes/class-store.php:199
+msgid "Table not found."
+msgstr ""
+
+#: includes/class-admin.php:443
+msgid "The exporter is not available."
+msgstr ""
+
+#: includes/class-admin.php:464
+msgid "This revision does not belong to this table."
+msgstr ""
+
+#: includes/class-admin.php:469
+msgid "Revision restored. The cell data was rolled back."
+msgstr ""
+
+#: includes/class-admin.php:471
+msgid "The revision could not be restored."
+msgstr ""
+
+#: includes/class-admin.php:485
+#: includes/class-admin.php:577
+msgid "Invalid request."
+msgstr ""
+
+#: includes/class-admin.php:594
+msgid "The file is empty or could not be read."
+msgstr ""
+
+#: includes/class-admin.php:619
+msgid "Create a table from a file or pasted data"
+msgstr ""
+
+#: includes/class-admin.php:622
+msgid "Defaults to the file name"
+msgstr ""
+
+#: includes/class-admin.php:623
+msgid "File"
+msgstr ""
+
+#: includes/class-admin.php:624
+msgid "Supported: CSV, TSV, Excel (XLSX), HTML tables and JSON. The first row becomes the header row."
+msgstr ""
+
+#: includes/class-admin.php:625
+msgid "Or paste a table"
+msgstr ""
+
+#: includes/class-admin.php:626
+msgid "If you choose a file and paste data, the file is used."
+msgstr ""
+
+#: includes/class-admin.php:632
+msgid "Import from TablePress"
+msgstr ""
+
+#: includes/class-admin.php:633
+msgid "Data is copied and TablePress is not touched. Table numbers stay the same, so existing [table id=N] shortcodes can keep working."
+msgstr ""
+
+#: includes/class-admin.php:634
+msgid "ID"
+msgstr ""
+
+#: includes/class-admin.php:634
+#: includes/class-migrate-admin.php:365
+#: includes/class-templates.php:208
+msgid "Status"
+msgstr ""
+
+#: includes/class-admin.php:639
+msgid "Imported"
+msgstr ""
+
+#: includes/class-admin.php:639
+msgid "Not imported"
+msgstr ""
+
+#: includes/class-admin.php:645
+msgid "Overwrite tables that were already imported"
+msgstr ""
+
+#: includes/class-admin.php:646
+msgid "Import TablePress tables"
+msgstr ""
+
+#. translators: %s: list of table numbers
+#: includes/class-admin.php:657
+#, php-format
+msgid "Imported: %s"
+msgstr ""
+
+#. translators: %s: list of table numbers
+#: includes/class-admin.php:658
+#, php-format
+msgid "Skipped (already imported): %s"
+msgstr ""
+
+#. translators: 1: number imported, 2: number skipped, 3: number of errors
+#: includes/class-admin.php:667
+#, php-format
+msgid "%1$d imported, %2$d skipped, %3$d errors."
+msgstr ""
+
+#: includes/class-admin.php:673
+msgid "Your posts may still use TablePress shortcodes such as [table id=1]. Turn on the compatibility setting so they display the imported tables."
+msgstr ""
+
+#: includes/class-admin.php:674
+msgid "Open settings"
+msgstr ""
+
+#: includes/class-admin.php:690
+msgid "Choose a file or paste some data first."
+msgstr ""
+
+#: includes/class-admin.php:697
+msgid "Imported table"
+msgstr ""
+
+#: includes/class-admin.php:704
+msgid "Table imported. Check the header row and the columns below."
+msgstr ""
+
+#: includes/class-admin.php:731
+msgid "Appearance"
+msgstr ""
+
+#: includes/class-admin.php:732
+msgid "Display"
+msgstr ""
+
+#: includes/class-admin.php:733
+msgid "Advanced"
+msgstr ""
+
+#: includes/class-admin.php:734
+msgid "Tools"
+msgstr ""
+
+#: includes/class-admin.php:741
+msgid "Settings sections"
+msgstr ""
+
+#: includes/class-admin.php:754
+#: includes/class-admin.php:755
+msgid "Table style"
+msgstr ""
+
+#: includes/class-admin.php:757
+msgid "Clean"
+msgstr ""
+
+#: includes/class-admin.php:757
+msgid "Light header, row lines"
+msgstr ""
+
+#: includes/class-admin.php:758
+msgid "Striped"
+msgstr ""
+
+#: includes/class-admin.php:758
+msgid "Every other row shaded"
+msgstr ""
+
+#: includes/class-admin.php:759
+msgid "Bordered"
+msgstr ""
+
+#: includes/class-admin.php:759
+msgid "Lines around every cell"
+msgstr ""
+
+#: includes/class-admin.php:760
+msgid "Minimal"
+msgstr ""
+
+#: includes/class-admin.php:760
+msgid "No frame, blends into the page"
+msgstr ""
+
+#: includes/class-admin.php:767
+msgid "Density"
+msgstr ""
+
+#: includes/class-admin.php:768
+msgid "Comfortable"
+msgstr ""
+
+#: includes/class-admin.php:768
+msgid "Compact"
+msgstr ""
+
+#: includes/class-admin.php:770
+msgid "Header row"
+msgstr ""
+
+#: includes/class-admin.php:771
+msgid "Subtle"
+msgstr ""
+
+#: includes/class-admin.php:771
+msgid "Accent color"
+msgstr ""
+
+#: includes/class-admin.php:773
+msgid "Corner radius"
+msgstr ""
+
+#: includes/class-admin.php:776
+msgid "Color"
+msgstr ""
+
+#: includes/class-admin.php:779
+msgid "Use my theme's primary color"
+msgstr ""
+
+#: includes/class-admin.php:781
+msgid "Pick a color"
+msgstr ""
+
+#: includes/class-admin.php:788
+msgid "Used for links, sorting arrows, the search focus ring and the accent header. A CSS variable such as var(--brand) also works."
+msgstr ""
+
+#: includes/class-admin.php:789
+msgid "Dark mode"
+msgstr ""
+
+#: includes/class-admin.php:790
+#: includes/class-migrate-admin.php:332
+msgid "Off"
+msgstr ""
+
+#: includes/class-admin.php:791
+msgid "Follow the visitor's system"
+msgstr ""
+
+#: includes/class-admin.php:791
+msgid "Uses the prefers-color-scheme setting of the browser."
+msgstr ""
+
+#: includes/class-admin.php:792
+msgid "When a CSS selector matches"
+msgstr ""
+
+#: includes/class-admin.php:792
+msgid "For themes that add a class such as html.dark or body.dark-mode."
+msgstr ""
+
+#: includes/class-admin.php:793
+msgid "CSS selector"
+msgstr ""
+
+#: includes/class-admin.php:799
+msgid "Phones and narrow columns"
+msgstr ""
+
+#: includes/class-admin.php:800
+msgid "Rows turn into cards when the table is narrower than this. On screens below 720 pixels cards are always used, unless you turn them off."
+msgstr ""
+
+#: includes/class-admin.php:801
+msgid "Card layout"
+msgstr ""
+
+#: includes/class-admin.php:802
+msgid "Narrow (480 px)"
+msgstr ""
+
+#: includes/class-admin.php:802
+msgid "Default (600 px)"
+msgstr ""
+
+#: includes/class-admin.php:802
+msgid "Wide (760 px)"
+msgstr ""
+
+#: includes/class-admin.php:802
+msgid "Never, scroll sideways"
+msgstr ""
+
+#: includes/class-admin.php:804
+msgid "Search and sorting"
+msgstr ""
+
+#: includes/class-admin.php:805
+msgid "Show the search box from this many rows"
+msgstr ""
+
+#: includes/class-admin.php:805
+msgid "0 turns search off. Applies to new tables; each table can override it."
+msgstr ""
+
+#: includes/class-admin.php:806
+msgid "Search box text"
+msgstr ""
+
+#: includes/class-admin.php:806
+#: includes/class-renderer.php:407
+msgid "Search this table"
+msgstr ""
+
+#: includes/class-admin.php:807
+msgid "Show the row count next to the search box"
+msgstr ""
+
+#: includes/class-admin.php:808
+msgid "Let visitors sort by clicking a column header (new tables)"
+msgstr ""
+
+#: includes/class-admin.php:810
+msgid "Highlight"
+msgstr ""
+
+#: includes/class-admin.php:811
+msgid "Badge text on the first row"
+msgstr ""
+
+#: includes/class-admin.php:811
+#: includes/class-settings.php:105
+#: includes/class-templates.php:112
+msgid "Latest"
+msgstr ""
+
+#: includes/class-admin.php:812
+msgid "Shown when a table has \"Highlight the first row\" turned on, for example for the newest release or the recommended plan. Each table can use its own text."
+msgstr ""
+
+#: includes/class-admin.php:817
+msgid "Access"
+msgstr ""
+
+#: includes/class-admin.php:818
+msgid "Who can create and edit tables"
+msgstr ""
+
+#: includes/class-admin.php:819
+msgid "Administrators only"
+msgstr ""
+
+#: includes/class-admin.php:819
+msgid "Editors and administrators"
+msgstr ""
+
+#: includes/class-admin.php:819
+msgid "Authors, editors and administrators"
+msgstr ""
+
+#: includes/class-admin.php:822
+msgid "Only administrators can change these settings."
+msgstr ""
+
+#: includes/class-admin.php:823
+msgid "Performance"
+msgstr ""
+
+#: includes/class-admin.php:823
+msgid "CSS loading"
+msgstr ""
+
+#: includes/class-admin.php:824
+msgid "Stylesheet file"
+msgstr ""
+
+#: includes/class-admin.php:824
+msgid "Recommended. The browser caches the file."
+msgstr ""
+
+#: includes/class-admin.php:825
+msgid "Inline"
+msgstr ""
+
+#: includes/class-admin.php:825
+msgid "Print the CSS and script in the page. Use this if an optimization plugin strips unused plugin CSS."
+msgstr ""
+
+#: includes/class-admin.php:826
+msgid "Assets load only on pages that show a table."
+msgstr ""
+
+#: includes/class-admin.php:827
+msgid "Compatibility and cleanup"
+msgstr ""
+
+#: includes/class-admin.php:828
+msgid "Also handle [table id=N] shortcodes (TablePress compatibility)"
+msgstr ""
+
+#: includes/class-admin.php:829
+msgid "Delete all tables and settings when the plugin is deleted"
+msgstr ""
+
+#: includes/class-admin.php:830
+msgid "Off by default, so deleting the plugin never removes your tables."
+msgstr ""
+
+#: includes/class-admin.php:833
+msgid "Save settings"
+msgstr ""
+
+#: includes/class-admin.php:833
+#: assets/admin/editor.js:676
+msgid "Unsaved changes"
+msgstr ""
+
+#: includes/class-admin.php:841
+msgid "Backup"
+msgstr ""
+
+#: includes/class-admin.php:841
+msgid "Download every table with its options as one JSON file. Restore it here on this or another site."
+msgstr ""
+
+#: includes/class-admin.php:842
+msgid "Download backup"
+msgstr ""
+
+#: includes/class-admin.php:845
+msgid "Restore from a backup file"
+msgstr ""
+
+#: includes/class-admin.php:846
+msgid "Replace tables that have the same number (otherwise they get new numbers)"
+msgstr ""
+
+#: includes/class-admin.php:847
+#: includes/class-admin.php:1128
+msgid "Restore"
+msgstr ""
+
+#: includes/class-admin.php:849
+msgid "Reset"
+msgstr ""
+
+#: includes/class-admin.php:849
+msgid "Put all settings back to their defaults. Your tables are not changed."
+msgstr ""
+
+#: includes/class-admin.php:852
+msgid "Reset all Nitida Tables settings to their defaults?"
+msgstr ""
+
+#: includes/class-admin.php:852
+msgid "Reset settings"
+msgstr ""
+
+#: includes/class-admin.php:854
+msgid "System status"
+msgstr ""
+
+#: includes/class-admin.php:856
+#: includes/class-templates.php:106
+msgid "Version"
+msgstr ""
+
+#: includes/class-admin.php:858
+msgid "Table embeds in posts"
+msgstr ""
+
+#: includes/class-admin.php:859
+msgid "Excel import (PHP zip)"
+msgstr ""
+
+#: includes/class-admin.php:859
+#: includes/class-admin.php:860
+msgid "Available"
+msgstr ""
+
+#: includes/class-admin.php:859
+#: includes/class-admin.php:860
+msgid "Missing"
+msgstr ""
+
+#: includes/class-admin.php:860
+msgid "HTML import (PHP DOM)"
+msgstr ""
+
+#: includes/class-admin.php:861
+msgid "TablePress tables found"
+msgstr ""
+
+#: includes/class-admin.php:870
+#: includes/class-admin.php:871
+msgid "Live preview"
+msgstr ""
+
+#: includes/class-admin.php:871
+#: includes/class-admin.php:1074
+msgid "Desktop"
+msgstr ""
+
+#: includes/class-admin.php:871
+#: includes/class-admin.php:1074
+#: includes/class-templates.php:135
+#: includes/class-templates.php:344
+msgid "Phone"
+msgstr ""
+
+#: includes/class-admin.php:872
+#: includes/class-admin.php:1075
+msgid "Table preview"
+msgstr ""
+
+#: includes/class-admin.php:873
+msgid "A sample table. Changes show here before you save."
+msgstr ""
+
+#: includes/class-admin.php:915
+msgid "Settings saved."
+msgstr ""
+
+#: includes/class-admin.php:918
+msgid "The accent color was not valid and was cleared. Use a hex color or var(--name)."
+msgstr ""
+
+#: includes/class-admin.php:922
+msgid "The dark mode selector contains characters that are not allowed and was cleared."
+msgstr ""
+
+#: includes/class-admin.php:942
+#: includes/class-templates.php:93
+msgid "Plan"
+msgstr ""
+
+#: includes/class-admin.php:942
+#: includes/class-templates.php:194
+#: includes/class-templates.php:254
+msgid "Price"
+msgstr ""
+
+#: includes/class-admin.php:942
+#: includes/class-templates.php:93
+#: includes/class-templates.php:333
+msgid "Storage"
+msgstr ""
+
+#: includes/class-admin.php:942
+msgid "Updated"
+msgstr ""
+
+#: includes/class-admin.php:942
+msgid "Details"
+msgstr ""
+
+#: includes/class-admin.php:943
+#: includes/class-admin.php:944
+#: includes/class-admin.php:945
+#: includes/class-admin.php:946
+msgid "Compare"
+msgstr ""
+
+#: includes/class-admin.php:985
+msgid "This is not a Nitida Tables backup file."
+msgstr ""
+
+#: includes/class-admin.php:993
+msgid "Restored table"
+msgstr ""
+
+#. translators: %d: number of tables
+#: includes/class-admin.php:1007
+#, php-format
+msgid "%d table restored."
+msgid_plural "%d tables restored."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-admin.php:1014
+msgid "Settings were reset to their defaults."
+msgstr ""
+
+#: includes/class-admin.php:1026
+msgid "Table not found"
+msgstr ""
+
+#: includes/class-admin.php:1027
+msgid "There is no table with this number."
+msgstr ""
+
+#: includes/class-admin.php:1039
+msgid "Table number"
+msgstr ""
+
+#: includes/class-admin.php:1043
+msgid "Table editor"
+msgstr ""
+
+#: includes/class-admin.php:1044
+msgid "Save"
+msgstr ""
+
+#: includes/class-admin.php:1045
+#: assets/admin/editor.js:675
+msgid "Saved"
+msgstr ""
+
+#: includes/class-admin.php:1047
+msgid "Undo (Ctrl+Z)"
+msgstr ""
+
+#: includes/class-admin.php:1047
+msgid "Undo"
+msgstr ""
+
+#: includes/class-admin.php:1048
+msgid "Redo (Ctrl+Shift+Z)"
+msgstr ""
+
+#: includes/class-admin.php:1048
+msgid "Redo"
+msgstr ""
+
+#: includes/class-admin.php:1050
+#: includes/class-admin.php:1059
+msgid "Insert link"
+msgstr ""
+
+#: includes/class-admin.php:1052
+msgid "Select two or more cells (drag, or Shift+click, or Alt+Shift+arrows), then merge them."
+msgstr ""
+
+#: includes/class-admin.php:1052
+msgid "Merge cells"
+msgstr ""
+
+#: includes/class-admin.php:1053
+msgid "Unmerge"
+msgstr ""
+
+#: includes/class-admin.php:1055
+msgid "Export"
+msgstr ""
+
+#: includes/class-admin.php:1056
+#: includes/class-admin.php:1073
+msgid "Preview"
+msgstr ""
+
+#: includes/class-admin.php:1060
+msgid "Click the cell where the link should go first."
+msgstr ""
+
+#: includes/class-admin.php:1061
+msgid "URL"
+msgstr ""
+
+#: includes/class-admin.php:1062
+msgid "Link text"
+msgstr ""
+
+#: includes/class-admin.php:1063
+msgid "Open in a new tab"
+msgstr ""
+
+#: includes/class-admin.php:1064
+msgid "Insert"
+msgstr ""
+
+#: includes/class-admin.php:1068
+msgid "Start a cell with = for a formula, such as =SUM(B2:B10). Select cells and choose Merge to join them."
+msgstr ""
+
+#: includes/class-admin.php:1068
+msgid "Table cells"
+msgstr ""
+
+#: includes/class-admin.php:1069
+msgid "+ Add row"
+msgstr ""
+
+#: includes/class-admin.php:1069
+msgid "+ Add column"
+msgstr ""
+
+#: includes/class-admin.php:1070
+msgid "Tab: next cell. Enter: cell below. Shift+Enter: new line in a cell. Esc: leave the grid. Ctrl/Cmd+S: save."
+msgstr ""
+
+#: includes/class-admin.php:1079
+#: includes/class-migrate-admin.php:365
+#: includes/integrations/class-elementor-widget.php:34
+#: includes/integrations/class-elementor-widget.php:38
+#: blocks/table/index.js:62
+#: blocks/table/index.js:113
+#: blocks/table/index.js:115
+msgid "Table"
+msgstr ""
+
+#: includes/class-admin.php:1081
+#: includes/class-templates.php:254
+msgid "Description"
+msgstr ""
+
+#: includes/class-admin.php:1083
+msgid "Options"
+msgstr ""
+
+#: includes/class-admin.php:1084
+msgid "First row is the header"
+msgstr ""
+
+#: includes/class-admin.php:1085
+msgid "Highlight the first row"
+msgstr ""
+
+#: includes/class-admin.php:1086
+msgid "Highlight label"
+msgstr ""
+
+#: includes/class-admin.php:1087
+msgid "Sort by clicking a column header"
+msgstr ""
+
+#: includes/class-admin.php:1088
+msgid "Show the search box from this many rows (0 = off)"
+msgstr ""
+
+#: includes/class-admin.php:1089
+msgid "Extra CSS classes"
+msgstr ""
+
+#: includes/class-admin.php:1091
+msgid "Use and info"
+msgstr ""
+
+#: includes/class-admin.php:1092
+msgid "Shortcode"
+msgstr ""
+
+#: includes/class-admin.php:1092
+msgid "Copy"
+msgstr ""
+
+#: includes/class-admin.php:1093
+msgid "You can also add this table with the Nitida Table block in the block editor."
+msgstr ""
+
+#: includes/class-admin.php:1103
+msgid "Not used in any post yet."
+msgstr ""
+
+#: includes/class-admin.php:1106
+msgid "Replace data from a file"
+msgstr ""
+
+#: includes/class-admin.php:1108
+msgid "Replacing data changes the cells only. You can undo it until you save. Export always uses the last saved version."
+msgstr ""
+
+#. translators: %s: relative time, for example "5 minutes ago"
+#: includes/class-admin.php:1110
+#, php-format
+msgid "Last modified: %s"
+msgstr ""
+
+#: includes/class-admin.php:1119
+msgid "Revisions"
+msgstr ""
+
+#: includes/class-admin.php:1122
+msgid "Restoring a revision only brings back the cell data. Hidden rows, columns and options stay as they are."
+msgstr ""
+
+#: includes/class-admin.php:1128
+msgid "The cell data will be replaced with this revision. Unsaved changes will be lost. Continue?"
+msgstr ""
+
+#: includes/class-admin.php:1132
+msgid "No revisions yet."
+msgstr ""
+
+#. translators: 1: number of tables, 2: number of posts and pages, 3: number of columns
+#: includes/class-core-notice.php:116
+#, php-format
+msgid "%1$d table block in %2$d of your posts and pages has %3$d or more columns. On phones its columns get squeezed and the text breaks letter by letter."
+msgid_plural "%1$d table blocks in %2$d of your posts and pages have %3$d or more columns. On phones their columns get squeezed and the text breaks letter by letter."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-core-notice.php:126
+msgid "Make your WordPress table blocks readable on phones"
+msgstr ""
+
+#: includes/class-core-notice.php:128
+msgid "Nitida Tables Pro shows them as cards on small screens and adds search and sorting, without changing your content."
+msgstr ""
+
+#: includes/class-core-notice.php:130
+#: includes/class-migrate-admin.php:67
+#: includes/class-upsell.php:316
+#: includes/class-upsell.php:361
+#: assets/admin/editor.js:707
+msgid "Dismiss"
+msgstr ""
+
+#: includes/class-core-notice.php:136
+#: includes/class-migrate-admin.php:73
+#: includes/class-migrate-admin.php:87
+msgid "You do not have permission to do that."
+msgstr ""
+
+#: includes/class-importer.php:287
+msgid "The PHP DOM extension is required to import HTML."
+msgstr ""
+
+#: includes/class-importer.php:290
+msgid "No table was found in the HTML."
+msgstr ""
+
+#: includes/class-importer.php:315
+msgid "The JSON could not be read."
+msgstr ""
+
+#: includes/class-importer.php:318
+msgid "The JSON contains no rows."
+msgstr ""
+
+#: includes/class-importer.php:356
+msgid "There is nothing to import."
+msgstr ""
+
+#: includes/class-importer.php:388
+#: includes/class-importer.php:481
+msgid "The uploaded file could not be read."
+msgstr ""
+
+#: includes/class-importer.php:397
+msgid "The file is empty."
+msgstr ""
+
+#: includes/class-importer.php:480
+msgid "The PHP zip extension is required to import XLSX files."
+msgstr ""
+
+#: includes/class-importer.php:483
+#: includes/class-importer.php:485
+#: includes/class-importer.php:506
+msgid "This is not a valid XLSX file."
+msgstr ""
+
+#: includes/class-importer.php:565
+#: includes/class-importer.php:571
+msgid "The first worksheet is empty."
+msgstr ""
+
+#. translators: %d: table number
+#: includes/class-importer.php:639
+#, php-format
+msgid "Table %d: the TablePress post is missing."
+msgstr ""
+
+#. translators: %d: table number
+#: includes/class-importer.php:645
+#, php-format
+msgid "Table %d: the data could not be read."
+msgstr ""
+
+#. translators: 1: table number, 2: error message
+#: includes/class-importer.php:659
+#, php-format
+msgid "Table %1$d: %2$s"
+msgstr ""
+
+#. translators: %d: table number
+#: includes/class-importer.php:668
+#, php-format
+msgid "Table %d: it could not be created."
+msgstr ""
+
+#: includes/class-migrate-admin.php:37
+#: includes/class-migrate-admin.php:220
+msgid "Migrate to Nitida Tables"
+msgstr ""
+
+#: includes/class-migrate-admin.php:37
+msgid "From other plugins"
+msgstr ""
+
+#. translators: %d: number of tables
+#: includes/class-migrate-admin.php:64
+#, php-format
+msgid "Nitida Tables found %d table made with another plugin"
+msgid_plural "Nitida Tables found %d tables made with other plugins"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-migrate-admin.php:65
+msgid "The migration assistant shows what carries over, where each table is used and copies them without changing your posts."
+msgstr ""
+
+#: includes/class-migrate-admin.php:98
+#: includes/class-migrate.php:140
+msgid "Unknown source."
+msgstr ""
+
+#. translators: %s: plugin name
+#: includes/class-migrate-admin.php:103
+#, php-format
+msgid "Old %s shortcodes and blocks now show the Nitida copies. Page caches were cleared."
+msgstr ""
+
+#. translators: %s: plugin name
+#: includes/class-migrate-admin.php:105
+#, php-format
+msgid "Old %s shortcodes and blocks are shown by that plugin again."
+msgstr ""
+
+#. translators: %d: number of tables
+#: includes/class-migrate-admin.php:110
+#, php-format
+msgid "%d table copied."
+msgid_plural "%d tables copied."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of tables
+#: includes/class-migrate-admin.php:113
+#, php-format
+msgid "%d table was copied before and was left as it is."
+msgid_plural "%d tables were copied before and were left as they are."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: table id in the other plugin, 2: error
+#: includes/class-migrate-admin.php:118
+#, php-format
+msgid "Table %1$s: %2$s"
+msgstr ""
+
+#: includes/class-migrate-admin.php:121
+msgid "Next: turn on \"Keep old shortcodes working\" so your posts show the copies."
+msgstr ""
+
+#. translators: %d: number of tables
+#: includes/class-migrate-admin.php:170
+#, php-format
+msgid "%d table that your posts use is not copied yet. Copy it, or see the message shown after the last try. Old shortcodes already show the copied tables."
+msgid_plural "%d tables that your posts use are not copied yet. Copy them, or see the message shown after the last try. Old shortcodes already show the copied tables."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: number of tables, 2: plugin name
+#: includes/class-migrate-admin.php:175
+#, php-format
+msgid "Recommended: copy the %1$d remaining table, then turn on \"Keep old shortcodes working\". Your %2$s data stays as it is, so you can go back at any time."
+msgid_plural "Recommended: copy the %1$d remaining tables, then turn on \"Keep old shortcodes working\". Your %2$s data stays as it is, so you can go back at any time."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of tables
+#: includes/class-migrate-admin.php:181
+#, php-format
+msgid "%d table that your posts use cannot be copied; see the reason next to it. Keep the old plugin active for now."
+msgid_plural "%d tables that your posts use cannot be copied; see the reason next to each one. Keep the old plugin active for now."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-migrate-admin.php:184
+msgid "All tables that your posts use are copied. Turn on \"Keep old shortcodes working\" so your posts show the Nitida copies, then check the pages listed below."
+msgstr ""
+
+#: includes/class-migrate-admin.php:187
+msgid "These tables cannot be copied yet; see the reason next to each one."
+msgstr ""
+
+#. translators: %d: number of tables
+#: includes/class-migrate-admin.php:192
+#, php-format
+msgid "%d table is not used in any post and was not copied; this does not block anything."
+msgid_plural "%d tables are not used in any post and were not copied; this does not block anything."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: plugin name
+#: includes/class-migrate-admin.php:196
+#, php-format
+msgid "Done. Check a few pages, then you can deactivate %s. Keep it installed for a while in case you want to go back."
+msgstr ""
+
+#: includes/class-migrate-admin.php:198
+msgid "Done. Every table that your posts use is in Nitida Tables."
+msgstr ""
+
+#: includes/class-migrate-admin.php:220
+msgid "Scan again"
+msgstr ""
+
+#: includes/class-migrate-admin.php:227
+msgid "Nitida Tables looks for tables made with other table plugins on this site. Copy them here: the originals are not changed. With \"Keep old shortcodes working\" on, posts that use the old shortcodes or blocks show the Nitida copies, so no post needs editing, and you can switch back at any time."
+msgstr ""
+
+#: includes/class-migrate-admin.php:232
+msgid "Nothing to migrate"
+msgstr ""
+
+#: includes/class-migrate-admin.php:232
+msgid "No tables from TablePress, Ninja Tables, wpDataTables or Data Tables Generator were found on this site."
+msgstr ""
+
+#. translators: %d: number of tables that are not copied yet
+#: includes/class-migrate-admin.php:245
+#, php-format
+msgid "%d waiting"
+msgstr ""
+
+#: includes/class-migrate-admin.php:247
+msgid "Needs attention"
+msgstr ""
+
+#: includes/class-migrate-admin.php:249
+msgid "To do"
+msgstr ""
+
+#: includes/class-migrate-admin.php:252
+#: includes/class-migrate-admin.php:268
+#: includes/class-templates.php:211
+#: includes/class-templates.php:213
+msgid "Done"
+msgstr ""
+
+#. translators: 1: tables copied, 2: all tables
+#: includes/class-migrate-admin.php:254
+#, php-format
+msgid "%1$d / %2$d"
+msgstr ""
+
+#. translators: 1: tables copied, 2: all tables
+#: includes/class-migrate-admin.php:254
+msgid "tables copied"
+msgstr ""
+
+#. translators: %d: posts and pages
+#: includes/class-migrate-admin.php:257
+#, php-format
+msgid "used in %d post or page"
+msgid_plural "used in %d posts and pages"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: posts and pages
+#: includes/class-migrate-admin.php:257
+#: includes/class-migrate-admin.php:295
+msgid "Plugin active"
+msgstr ""
+
+#. translators: %d: posts and pages
+#: includes/class-migrate-admin.php:257
+#: includes/class-migrate-admin.php:295
+msgid "Plugin inactive"
+msgstr ""
+
+#. translators: %d: number of tables
+#: includes/class-migrate-admin.php:260
+#, php-format
+msgid "%d unused table not copied"
+msgid_plural "%d unused tables not copied"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-migrate-admin.php:266
+#: includes/class-migrate-admin.php:413
+msgid "WordPress tables"
+msgstr ""
+
+#: includes/class-migrate-admin.php:270
+msgid "wide table block"
+msgid_plural "wide table blocks"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: posts and pages
+#: includes/class-migrate-admin.php:275
+#, php-format
+msgid "in %d post or page"
+msgid_plural "in %d posts and pages"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: tables copied, 2: all tables
+#: includes/class-migrate-admin.php:297
+#, php-format
+msgid "%1$d of %2$d copied"
+msgstr ""
+
+#: includes/class-migrate-admin.php:310
+msgid "Copy the tables"
+msgstr ""
+
+#. translators: %d: number of tables
+#: includes/class-migrate-admin.php:315
+#, php-format
+msgid "Copy remaining table (%d)"
+msgid_plural "Copy remaining tables (%d)"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-migrate-admin.php:317
+msgid "Every table that your posts use is copied."
+msgstr ""
+
+#. translators: %d: number of tables
+#: includes/class-migrate-admin.php:321
+#, php-format
+msgid "Copy the unused table too (%d)"
+msgid_plural "Copy the unused tables too (%d)"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-migrate-admin.php:323
+msgid "Every table that can be copied is copied."
+msgstr ""
+
+#: includes/class-migrate-admin.php:329
+#: includes/class-migrate-admin.php:332
+msgid "Keep old shortcodes working"
+msgstr ""
+
+#. translators: %s: shortcodes, for example [ninja_tables id=…]
+#: includes/class-migrate-admin.php:331
+#, php-format
+msgid "%s and the plugin's blocks show the Nitida copy of each copied table. Tables not copied yet stay as they are."
+msgstr ""
+
+#: includes/class-migrate-admin.php:332
+msgid "On"
+msgstr ""
+
+#: includes/class-migrate-admin.php:337
+msgid "Check your pages"
+msgstr ""
+
+#: includes/class-migrate-admin.php:337
+msgid "Open a few pages that use these tables and see that they look right."
+msgstr ""
+
+#: includes/class-migrate-admin.php:349
+msgid "Deactivate the old plugin"
+msgstr ""
+
+#. translators: %s: plugin name
+#: includes/class-migrate-admin.php:352
+#, php-format
+msgid "When the pages look right, deactivate %s on the Plugins screen, but do not delete it yet."
+msgstr ""
+
+#: includes/class-migrate-admin.php:354
+msgid "The old plugin is already inactive."
+msgstr ""
+
+#. translators: %d: number of tables
+#: includes/class-migrate-admin.php:362
+#, php-format
+msgid "Show %d table"
+msgid_plural "Show all %d tables"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-migrate-admin.php:365
+msgid "Type"
+msgstr ""
+
+#. translators: 1: rows, 2: columns
+#: includes/class-migrate-admin.php:380
+#, php-format
+msgid "%1$d × %2$d"
+msgstr ""
+
+#. translators: 1: rows, 2: columns
+#: includes/class-migrate-admin.php:380
+msgid "The row count is known after copying."
+msgstr ""
+
+#. translators: %d: more posts
+#: includes/class-migrate-admin.php:389
+#, php-format
+msgid "+%d more"
+msgstr ""
+
+#: includes/class-migrate-admin.php:392
+msgid "Not found in posts"
+msgstr ""
+
+#. translators: %d: Nitida table number
+#: includes/class-migrate-admin.php:397
+#, php-format
+msgid "Nitida table %d"
+msgstr ""
+
+#: includes/class-migrate-admin.php:399
+msgid "Cannot copy"
+msgstr ""
+
+#: includes/class-migrate-admin.php:401
+msgid "Not copied"
+msgstr ""
+
+#: includes/class-migrate-admin.php:406
+msgid "Copy again over earlier copies (changes made in Nitida Tables are replaced)"
+msgstr ""
+
+#: includes/class-migrate-admin.php:407
+msgid "Copy selected tables"
+msgstr ""
+
+#. translators: 1: number of tables, 2: number of posts and pages
+#: includes/class-migrate-admin.php:415
+#, php-format
+msgid "%1$d table block with five or more columns, in %2$d post or page. It is part of the post, so it is not copied here."
+msgid_plural "%1$d table blocks with five or more columns, in %2$d posts and pages. They are part of each post, so they are not copied here."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-migrate-admin.php:417
+msgid "Nitida Tables Pro shows them as cards on phones."
+msgstr ""
+
+#: includes/class-migrate-admin.php:417
+msgid "Open WordPress tables"
+msgstr ""
+
+#: includes/class-migrate-admin.php:419
+msgid "On phones their columns get squeezed. Nitida Tables Pro shows them as cards on small screens and adds search and sorting, without changing your posts."
+msgstr ""
+
+#: includes/class-migrate.php:158
+msgid "The table could not be read."
+msgstr ""
+
+#: includes/class-migrate.php:163
+#: includes/migrate/class-source-wpdatatables.php:435
+msgid "The table is empty."
+msgstr ""
+
+#. translators: 1: plugin name, 2: table id there
+#: includes/class-migrate.php:168
+#, php-format
+msgid "%1$s table %2$s"
+msgstr ""
+
+#: includes/class-migrate.php:175
+#: includes/class-store.php:215
+msgid "The table could not be saved."
+msgstr ""
+
+#. translators: %d: number of rows
+#: includes/class-renderer.php:409
+#, php-format
+msgid "%d row"
+msgid_plural "%d rows"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: rows that match the search, 2: all rows
+#: includes/class-renderer.php:411
+#, php-format
+msgid "%1$d of %2$d rows"
+msgstr ""
+
+#: includes/class-renderer.php:413
+msgid "No rows match your search."
+msgstr ""
+
+#: includes/class-renderer.php:414
+msgid "Clear search"
+msgstr ""
+
+#: includes/class-renderer.php:416
+msgid "Original order"
+msgstr ""
+
+#. translators: %s: column name
+#: includes/class-renderer.php:418
+#, php-format
+msgid "%s, ascending"
+msgstr ""
+
+#. translators: %s: column name
+#: includes/class-renderer.php:420
+#, php-format
+msgid "%s, descending"
+msgstr ""
+
+#. translators: %s: table number
+#: includes/class-renderer.php:540
+#, php-format
+msgid "Nitida Tables: table %s was not found."
+msgstr ""
+
+#: includes/class-store.php:201
+msgid "This table was changed by someone else (or an import) while you were editing. Reload the page and apply your change again."
+msgstr ""
+
+#: includes/class-store.php:245
+msgid "Column 1"
+msgstr ""
+
+#: includes/class-store.php:245
+msgid "Column 2"
+msgstr ""
+
+#. translators: %s: table name
+#: includes/class-store.php:269
+#, php-format
+msgid "%s (copy)"
+msgstr ""
+
+#: includes/class-templates.php:27
+msgid "Content"
+msgstr ""
+
+#: includes/class-templates.php:28
+msgid "People"
+msgstr ""
+
+#: includes/class-templates.php:29
+#: includes/class-templates.php:149
+#: includes/class-templates.php:223
+msgid "Time"
+msgstr ""
+
+#: includes/class-templates.php:30
+msgid "Products"
+msgstr ""
+
+#: includes/class-templates.php:31
+msgid "Data"
+msgstr ""
+
+#: includes/class-templates.php:89
+msgid "Pricing plans"
+msgstr ""
+
+#: includes/class-templates.php:90
+msgid "Plans side by side with price and a short feature list."
+msgstr ""
+
+#: includes/class-templates.php:93
+msgid "Price per month"
+msgstr ""
+
+#: includes/class-templates.php:93
+msgid "Users"
+msgstr ""
+
+#: includes/class-templates.php:93
+#: includes/class-templates.php:139
+#: includes/class-templates.php:196
+#: includes/class-templates.php:346
+msgid "Support"
+msgstr ""
+
+#: includes/class-templates.php:94
+msgid "Starter"
+msgstr ""
+
+#: includes/class-templates.php:94
+#: includes/class-templates.php:135
+#: includes/class-templates.php:196
+#: includes/class-templates.php:344
+msgid "Email"
+msgstr ""
+
+#: includes/class-templates.php:95
+#: includes/class-templates.php:239
+msgid "Team"
+msgstr ""
+
+#: includes/class-templates.php:95
+msgid "Email and chat"
+msgstr ""
+
+#: includes/class-templates.php:96
+msgid "Business"
+msgstr ""
+
+#: includes/class-templates.php:96
+msgid "Priority"
+msgstr ""
+
+#: includes/class-templates.php:102
+msgid "Release history"
+msgstr ""
+
+#: includes/class-templates.php:103
+msgid "Versions with dates and a Latest badge on the newest one."
+msgstr ""
+
+#: includes/class-templates.php:106
+#: assets/admin/editor.js:29
+msgid "Date"
+msgstr ""
+
+#: includes/class-templates.php:106
+msgid "What changed"
+msgstr ""
+
+#: includes/class-templates.php:107
+msgid "New dashboard and faster exports"
+msgstr ""
+
+#: includes/class-templates.php:108
+msgid "Fixed a sorting problem on mobile"
+msgstr ""
+
+#: includes/class-templates.php:109
+msgid "Added dark mode"
+msgstr ""
+
+#: includes/class-templates.php:110
+msgid "Import from CSV files"
+msgstr ""
+
+#: includes/class-templates.php:116
+msgid "Product specs"
+msgstr ""
+
+#: includes/class-templates.php:117
+msgid "A clean two column list of features and values."
+msgstr ""
+
+#: includes/class-templates.php:120
+msgid "Specification"
+msgstr ""
+
+#: includes/class-templates.php:121
+msgid "Dimensions"
+msgstr ""
+
+#: includes/class-templates.php:122
+msgid "Weight"
+msgstr ""
+
+#: includes/class-templates.php:123
+msgid "Battery"
+msgstr ""
+
+#: includes/class-templates.php:123
+msgid "Up to 12 hours"
+msgstr ""
+
+#: includes/class-templates.php:124
+msgid "Connectivity"
+msgstr ""
+
+#: includes/class-templates.php:125
+msgid "Warranty"
+msgstr ""
+
+#: includes/class-templates.php:125
+msgid "2 years"
+msgstr ""
+
+#: includes/class-templates.php:131
+msgid "Team and contacts"
+msgstr ""
+
+#: includes/class-templates.php:132
+msgid "Names, roles and clickable email addresses."
+msgstr ""
+
+#: includes/class-templates.php:135
+msgid "Role"
+msgstr ""
+
+#: includes/class-templates.php:136
+msgid "Founder"
+msgstr ""
+
+#: includes/class-templates.php:137
+msgid "Design lead"
+msgstr ""
+
+#: includes/class-templates.php:138
+msgid "Engineering"
+msgstr ""
+
+#: includes/class-templates.php:145
+msgid "Event schedule"
+msgstr ""
+
+#: includes/class-templates.php:146
+msgid "A day program with times, sessions and speakers."
+msgstr ""
+
+#: includes/class-templates.php:149
+msgid "Session"
+msgstr ""
+
+#: includes/class-templates.php:149
+msgid "Speaker"
+msgstr ""
+
+#: includes/class-templates.php:149
+#: includes/class-templates.php:223
+msgid "Room"
+msgstr ""
+
+#: includes/class-templates.php:150
+msgid "Welcome and coffee"
+msgstr ""
+
+#: includes/class-templates.php:150
+msgid "Lobby"
+msgstr ""
+
+#: includes/class-templates.php:151
+msgid "Opening keynote"
+msgstr ""
+
+#: includes/class-templates.php:151
+#: includes/class-templates.php:154
+msgid "Main hall"
+msgstr ""
+
+#: includes/class-templates.php:152
+msgid "Workshop: first steps"
+msgstr ""
+
+#: includes/class-templates.php:152
+msgid "Room B"
+msgstr ""
+
+#: includes/class-templates.php:153
+msgid "Lunch"
+msgstr ""
+
+#: includes/class-templates.php:153
+msgid "Garden"
+msgstr ""
+
+#: includes/class-templates.php:154
+msgid "Panel discussion"
+msgstr ""
+
+#: includes/class-templates.php:160
+msgid "Opening hours"
+msgstr ""
+
+#: includes/class-templates.php:161
+msgid "Days of the week with opening and closing times."
+msgstr ""
+
+#: includes/class-templates.php:164
+#: includes/class-templates.php:223
+msgid "Day"
+msgstr ""
+
+#: includes/class-templates.php:164
+msgid "Opens"
+msgstr ""
+
+#: includes/class-templates.php:164
+msgid "Closes"
+msgstr ""
+
+#: includes/class-templates.php:165
+msgid "Monday to Friday"
+msgstr ""
+
+#: includes/class-templates.php:166
+msgid "Saturday"
+msgstr ""
+
+#: includes/class-templates.php:167
+msgid "Sunday"
+msgstr ""
+
+#: includes/class-templates.php:167
+msgid "Closed"
+msgstr ""
+
+#: includes/class-templates.php:173
+msgid "FAQ"
+msgstr ""
+
+#: includes/class-templates.php:174
+msgid "Common questions and short answers, searchable."
+msgstr ""
+
+#: includes/class-templates.php:177
+msgid "Question"
+msgstr ""
+
+#: includes/class-templates.php:177
+msgid "Answer"
+msgstr ""
+
+#: includes/class-templates.php:178
+msgid "How long does delivery take?"
+msgstr ""
+
+#: includes/class-templates.php:178
+msgid "Most orders arrive within 3 to 5 working days."
+msgstr ""
+
+#: includes/class-templates.php:179
+msgid "Can I return an item?"
+msgstr ""
+
+#: includes/class-templates.php:179
+msgid "Yes, within 30 days if it is unused and in its original packaging."
+msgstr ""
+
+#: includes/class-templates.php:180
+msgid "Which payment methods do you accept?"
+msgstr ""
+
+#: includes/class-templates.php:180
+msgid "Credit cards, PayPal and bank transfer."
+msgstr ""
+
+#: includes/class-templates.php:181
+msgid "Do you ship internationally?"
+msgstr ""
+
+#: includes/class-templates.php:181
+msgid "Yes, to more than 40 countries."
+msgstr ""
+
+#: includes/class-templates.php:182
+msgid "How do I contact support?"
+msgstr ""
+
+#: includes/class-templates.php:182
+msgid "Write to support@example.com and we reply within one working day."
+msgstr ""
+
+#: includes/class-templates.php:183
+msgid "Can I change my order?"
+msgstr ""
+
+#: includes/class-templates.php:183
+msgid "Yes, as long as it has not been shipped yet."
+msgstr ""
+
+#: includes/class-templates.php:189
+msgid "Compare two options"
+msgstr ""
+
+#: includes/class-templates.php:190
+msgid "Option A and option B side by side, one line per criterion."
+msgstr ""
+
+#: includes/class-templates.php:193
+msgid "Criterion"
+msgstr ""
+
+#: includes/class-templates.php:193
+msgid "Option A"
+msgstr ""
+
+#: includes/class-templates.php:193
+msgid "Option B"
+msgstr ""
+
+#: includes/class-templates.php:195
+msgid "Setup time"
+msgstr ""
+
+#: includes/class-templates.php:195
+msgid "1 day"
+msgstr ""
+
+#: includes/class-templates.php:195
+msgid "1 hour"
+msgstr ""
+
+#: includes/class-templates.php:196
+msgid "Email and phone"
+msgstr ""
+
+#: includes/class-templates.php:197
+msgid "Contract"
+msgstr ""
+
+#: includes/class-templates.php:197
+msgid "12 months"
+msgstr ""
+
+#: includes/class-templates.php:197
+msgid "Monthly"
+msgstr ""
+
+#: includes/class-templates.php:198
+msgid "Best for"
+msgstr ""
+
+#: includes/class-templates.php:198
+msgid "Small teams"
+msgstr ""
+
+#: includes/class-templates.php:198
+msgid "Growing companies"
+msgstr ""
+
+#: includes/class-templates.php:204
+msgid "Project status"
+msgstr ""
+
+#: includes/class-templates.php:205
+msgid "A roadmap with owners, status words and due dates."
+msgstr ""
+
+#: includes/class-templates.php:208
+msgid "Task"
+msgstr ""
+
+#: includes/class-templates.php:208
+msgid "Owner"
+msgstr ""
+
+#: includes/class-templates.php:208
+msgid "Due"
+msgstr ""
+
+#: includes/class-templates.php:209
+msgid "Website redesign"
+msgstr ""
+
+#: includes/class-templates.php:209
+msgid "In progress"
+msgstr ""
+
+#: includes/class-templates.php:210
+msgid "Mobile app beta"
+msgstr ""
+
+#: includes/class-templates.php:210
+msgid "Planned"
+msgstr ""
+
+#: includes/class-templates.php:211
+msgid "Billing migration"
+msgstr ""
+
+#: includes/class-templates.php:212
+msgid "Help center update"
+msgstr ""
+
+#: includes/class-templates.php:212
+msgid "At risk"
+msgstr ""
+
+#: includes/class-templates.php:213
+msgid "Customer survey"
+msgstr ""
+
+#: includes/class-templates.php:219
+msgid "Class timetable"
+msgstr ""
+
+#: includes/class-templates.php:220
+msgid "A weekly timetable with days, times, classes and rooms."
+msgstr ""
+
+#: includes/class-templates.php:223
+msgid "Class"
+msgstr ""
+
+#: includes/class-templates.php:223
+msgid "Teacher"
+msgstr ""
+
+#: includes/class-templates.php:224
+#: includes/class-templates.php:225
+msgid "Monday"
+msgstr ""
+
+#: includes/class-templates.php:224
+msgid "Mathematics"
+msgstr ""
+
+#: includes/class-templates.php:225
+msgid "English"
+msgstr ""
+
+#: includes/class-templates.php:226
+msgid "Tuesday"
+msgstr ""
+
+#: includes/class-templates.php:226
+msgid "Biology"
+msgstr ""
+
+#: includes/class-templates.php:226
+msgid "Lab 1"
+msgstr ""
+
+#: includes/class-templates.php:227
+msgid "Wednesday"
+msgstr ""
+
+#: includes/class-templates.php:227
+msgid "History"
+msgstr ""
+
+#: includes/class-templates.php:228
+msgid "Thursday"
+msgstr ""
+
+#: includes/class-templates.php:228
+msgid "Art"
+msgstr ""
+
+#: includes/class-templates.php:228
+msgid "Studio"
+msgstr ""
+
+#: includes/class-templates.php:229
+msgid "Friday"
+msgstr ""
+
+#: includes/class-templates.php:229
+msgid "Physical education"
+msgstr ""
+
+#: includes/class-templates.php:229
+msgid "Gym"
+msgstr ""
+
+#: includes/class-templates.php:235
+msgid "League standings"
+msgstr ""
+
+#: includes/class-templates.php:236
+msgid "A sports table with played, won, drawn, lost and points. Leader highlighted."
+msgstr ""
+
+#: includes/class-templates.php:239
+msgid "Played"
+msgstr ""
+
+#: includes/class-templates.php:239
+msgid "Won"
+msgstr ""
+
+#: includes/class-templates.php:239
+msgid "Drawn"
+msgstr ""
+
+#: includes/class-templates.php:239
+msgid "Lost"
+msgstr ""
+
+#: includes/class-templates.php:239
+msgid "Points"
+msgstr ""
+
+#: includes/class-templates.php:250
+msgid "Restaurant menu"
+msgstr ""
+
+#: includes/class-templates.php:251
+msgid "Dishes with a short description and a price."
+msgstr ""
+
+#: includes/class-templates.php:254
+msgid "Dish"
+msgstr ""
+
+#: includes/class-templates.php:255
+msgid "Tomato soup"
+msgstr ""
+
+#: includes/class-templates.php:255
+msgid "Roasted tomatoes, basil and fresh bread"
+msgstr ""
+
+#: includes/class-templates.php:256
+msgid "Garden salad"
+msgstr ""
+
+#: includes/class-templates.php:256
+msgid "Seasonal greens, seeds and lemon dressing"
+msgstr ""
+
+#: includes/class-templates.php:257
+msgid "Mushroom risotto"
+msgstr ""
+
+#: includes/class-templates.php:257
+msgid "Creamy rice with wild mushrooms"
+msgstr ""
+
+#: includes/class-templates.php:258
+msgid "Grilled salmon"
+msgstr ""
+
+#: includes/class-templates.php:258
+msgid "With potatoes and green beans"
+msgstr ""
+
+#: includes/class-templates.php:259
+msgid "Chocolate cake"
+msgstr ""
+
+#: includes/class-templates.php:259
+msgid "Warm cake with vanilla ice cream"
+msgstr ""
+
+#: includes/class-templates.php:265
+msgid "Shipping rates"
+msgstr ""
+
+#: includes/class-templates.php:266
+msgid "Delivery cost and time by region."
+msgstr ""
+
+#: includes/class-templates.php:269
+msgid "Region"
+msgstr ""
+
+#: includes/class-templates.php:269
+msgid "Standard"
+msgstr ""
+
+#: includes/class-templates.php:269
+msgid "Express"
+msgstr ""
+
+#: includes/class-templates.php:269
+msgid "Delivery time"
+msgstr ""
+
+#: includes/class-templates.php:270
+msgid "Domestic"
+msgstr ""
+
+#: includes/class-templates.php:270
+msgid "2 to 4 days"
+msgstr ""
+
+#: includes/class-templates.php:271
+msgid "Europe"
+msgstr ""
+
+#: includes/class-templates.php:271
+msgid "4 to 7 days"
+msgstr ""
+
+#: includes/class-templates.php:272
+msgid "North America"
+msgstr ""
+
+#: includes/class-templates.php:272
+msgid "5 to 9 days"
+msgstr ""
+
+#: includes/class-templates.php:273
+msgid "Rest of the world"
+msgstr ""
+
+#: includes/class-templates.php:273
+msgid "7 to 14 days"
+msgstr ""
+
+#: includes/class-templates.php:279
+msgid "Clothing size chart"
+msgstr ""
+
+#: includes/class-templates.php:280
+msgid "Sizes with chest, waist and hip measurements in centimeters."
+msgstr ""
+
+#: includes/class-templates.php:283
+msgid "Chest (cm)"
+msgstr ""
+
+#: includes/class-templates.php:283
+msgid "Waist (cm)"
+msgstr ""
+
+#: includes/class-templates.php:283
+msgid "Hips (cm)"
+msgstr ""
+
+#: includes/class-templates.php:294
+msgid "Unit conversion"
+msgstr ""
+
+#: includes/class-templates.php:295
+msgid "A quick reference for common metric and imperial conversions."
+msgstr ""
+
+#: includes/class-templates.php:298
+msgid "From"
+msgstr ""
+
+#: includes/class-templates.php:298
+msgid "To"
+msgstr ""
+
+#: includes/class-templates.php:298
+msgid "Multiply by"
+msgstr ""
+
+#: includes/class-templates.php:299
+msgid "Inches"
+msgstr ""
+
+#: includes/class-templates.php:299
+msgid "Centimeters"
+msgstr ""
+
+#: includes/class-templates.php:300
+msgid "Feet"
+msgstr ""
+
+#: includes/class-templates.php:300
+msgid "Meters"
+msgstr ""
+
+#: includes/class-templates.php:301
+msgid "Miles"
+msgstr ""
+
+#: includes/class-templates.php:301
+msgid "Kilometers"
+msgstr ""
+
+#: includes/class-templates.php:302
+msgid "Pounds"
+msgstr ""
+
+#: includes/class-templates.php:302
+msgid "Kilograms"
+msgstr ""
+
+#: includes/class-templates.php:303
+msgid "Gallons"
+msgstr ""
+
+#: includes/class-templates.php:303
+msgid "Liters"
+msgstr ""
+
+#: includes/class-templates.php:309
+msgid "Nutrition facts"
+msgstr ""
+
+#: includes/class-templates.php:310
+msgid "Amounts per serving with the share of the daily value."
+msgstr ""
+
+#: includes/class-templates.php:313
+msgid "Nutrient"
+msgstr ""
+
+#: includes/class-templates.php:313
+msgid "Per serving"
+msgstr ""
+
+#: includes/class-templates.php:313
+msgid "Daily value"
+msgstr ""
+
+#: includes/class-templates.php:314
+msgid "Energy"
+msgstr ""
+
+#: includes/class-templates.php:315
+msgid "Fat"
+msgstr ""
+
+#: includes/class-templates.php:316
+msgid "Carbohydrates"
+msgstr ""
+
+#: includes/class-templates.php:317
+msgid "Sugars"
+msgstr ""
+
+#: includes/class-templates.php:318
+msgid "Protein"
+msgstr ""
+
+#: includes/class-templates.php:319
+msgid "Salt"
+msgstr ""
+
+#: includes/class-templates.php:325
+msgid "System requirements"
+msgstr ""
+
+#: includes/class-templates.php:326
+msgid "Minimum and recommended hardware and software."
+msgstr ""
+
+#: includes/class-templates.php:329
+msgid "Minimum"
+msgstr ""
+
+#: includes/class-templates.php:329
+msgid "Recommended"
+msgstr ""
+
+#: includes/class-templates.php:330
+msgid "Operating system"
+msgstr ""
+
+#: includes/class-templates.php:331
+msgid "Processor"
+msgstr ""
+
+#: includes/class-templates.php:331
+msgid "Dual core 2.0 GHz"
+msgstr ""
+
+#: includes/class-templates.php:331
+msgid "Quad core 3.0 GHz"
+msgstr ""
+
+#: includes/class-templates.php:332
+msgid "Memory"
+msgstr ""
+
+#: includes/class-templates.php:333
+msgid "2 GB free space"
+msgstr ""
+
+#: includes/class-templates.php:333
+msgid "10 GB SSD"
+msgstr ""
+
+#: includes/class-templates.php:334
+msgid "Internet"
+msgstr ""
+
+#: includes/class-templates.php:334
+msgid "Broadband connection"
+msgstr ""
+
+#: includes/class-templates.php:340
+msgid "Contact directory"
+msgstr ""
+
+#: includes/class-templates.php:341
+msgid "Departments with a contact person, email and phone. Searchable."
+msgstr ""
+
+#: includes/class-templates.php:344
+msgid "Department"
+msgstr ""
+
+#: includes/class-templates.php:344
+msgid "Contact"
+msgstr ""
+
+#: includes/class-templates.php:345
+msgid "Sales"
+msgstr ""
+
+#: includes/class-templates.php:347
+msgid "Billing"
+msgstr ""
+
+#: includes/class-templates.php:348
+msgid "Human resources"
+msgstr ""
+
+#: includes/class-templates.php:349
+msgid "Press"
+msgstr ""
+
+#: includes/class-upsell.php:179
+msgid "Pagination and server-side loading keep a long table fast."
+msgstr ""
+
+#: includes/class-upsell.php:180
+msgid "Keep this table in sync with Google Sheets, a CSV file or a web page."
+msgstr ""
+
+#: includes/class-upsell.php:181
+msgid "Comparison layout: yes/no cells as icons, links as buttons."
+msgstr ""
+
+#: includes/class-upsell.php:182
+msgid "Let visitors download this table as CSV or Excel."
+msgstr ""
+
+#: includes/class-upsell.php:183
+msgid "Show the numbers as a bar, line or pie chart."
+msgstr ""
+
+#: includes/class-upsell.php:184
+msgid "Structured data and a link for every row, for search engines and AI."
+msgstr ""
+
+#: includes/class-upsell.php:251
+msgid "Upgrade to Nitida Tables Pro"
+msgstr ""
+
+#: includes/class-upsell.php:266
+msgid "Preview: what free users see"
+msgstr ""
+
+#: includes/class-upsell.php:266
+msgid "Nitida Tables Pro is active on this site, so this is only a preview. Nothing is saved."
+msgstr ""
+
+#: includes/class-upsell.php:266
+msgid "Leave the preview"
+msgstr ""
+
+#: includes/class-upsell.php:315
+#: includes/class-upsell.php:360
+msgid "See Pro"
+msgstr ""
+
+#. translators: %d: number of rows
+#: includes/class-upsell.php:340
+msgid "Keep this table up to date automatically"
+msgstr ""
+
+#. translators: %d: number of rows
+#: includes/class-upsell.php:340
+#, php-format
+msgid "You just brought in %d row. With Pro, this table can refresh itself from Google Sheets, a CSV or JSON address, or a web page, and wait for your approval before changes go live."
+msgid_plural "You just brought in %d rows. With Pro, this table can refresh itself from Google Sheets, a CSV or JSON address, or a web page, and wait for your approval before changes go live."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of rows
+#: includes/class-upsell.php:345
+msgid "A big table deserves pages and filters"
+msgstr ""
+
+#. translators: %d: number of rows
+#: includes/class-upsell.php:345
+#, php-format
+msgid "This table has %d row. Pro adds pagination and filters, and can load rows from the server so long tables stay fast."
+msgid_plural "This table has %d rows. Pro adds pagination and filters, and can load rows from the server so long tables stay fast."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-upsell.php:354
+msgid "Do more with this table"
+msgstr ""
+
+#: includes/class-upsell.php:368
+msgid "Tables that update themselves"
+msgstr ""
+
+#: includes/class-upsell.php:368
+msgid "Pro can connect a table to Google Sheets, a CSV or JSON address, or a web page, fetch it on a schedule and ask you before publishing changes."
+msgstr ""
+
+#: includes/class-upsell.php:373
+#: includes/migrate/class-source-ninja-tables.php:324
+#: includes/migrate/class-source-supsystic.php:267
+#: includes/migrate/class-source-wpdatatables.php:82
+msgid "Google Sheets"
+msgstr ""
+
+#: includes/class-upsell.php:373
+#: includes/migrate/class-source-ninja-tables.php:321
+#: includes/migrate/class-source-wpdatatables.php:76
+msgid "CSV file"
+msgstr ""
+
+#: includes/class-upsell.php:373
+#: includes/migrate/class-source-supsystic.php:271
+msgid "CSV/Excel file"
+msgstr ""
+
+#: includes/class-upsell.php:373
+#: includes/migrate/class-source-wpdatatables.php:79
+msgid "JSON"
+msgstr ""
+
+#: includes/class-upsell.php:373
+#: includes/migrate/class-source-wpdatatables.php:80
+msgid "JSON (nested)"
+msgstr ""
+
+#: includes/class-upsell.php:375
+msgid "Pro keeps these in sync"
+msgstr ""
+
+#: includes/class-upsell.php:375
+msgid "Some of these tables read from Google Sheets, CSV files or JSON addresses. Nitida Tables copies them once, as they are now. Pro can keep the copy in sync and ask you before changes go live."
+msgstr ""
+
+#: includes/integrations/class-elementor-widget.php:19
+#: blocks/table/index.js:89
+#: blocks/table/index.js:131
+msgid "Nitida Table"
+msgstr ""
+
+#: includes/integrations/class-elementor-widget.php:49
+#: blocks/table/index.js:94
+msgid "Create a table"
+msgstr ""
+
+#: includes/integrations/class-elementor-widget.php:49
+msgid "No tables yet. Create a table"
+msgstr ""
+
+#: includes/integrations/class-elementor-widget.php:65
+msgid "Choose a table in the widget settings."
+msgstr ""
+
+#: includes/migrate/class-source-ninja-tables.php:58
+msgid "Tables fed by a Google Sheet, CSV address, SQL query or form are copied once as they are now."
+msgstr ""
+
+#: includes/migrate/class-source-ninja-tables.php:92
+#: includes/migrate/class-source-ninja-tables.php:156
+msgid "The table has no cells."
+msgstr ""
+
+#: includes/migrate/class-source-ninja-tables.php:107
+#: includes/migrate/class-source-ninja-tables.php:167
+#: includes/migrate/class-source-wpdatatables.php:454
+#: includes/migrate/class-source-wpdatatables.php:513
+msgid "The table has no columns."
+msgstr ""
+
+#: includes/migrate/class-source-ninja-tables.php:110
+#: includes/migrate/class-source-ninja-tables.php:178
+msgid "Activate Ninja Tables to read this table."
+msgstr ""
+
+#: includes/migrate/class-source-ninja-tables.php:112
+msgid "The source of this table is not available. Activate the add-on that reads it (for example Ninja Tables Pro)."
+msgstr ""
+
+#. translators: %s: number of rows kept
+#. translators: %s: row limit
+#: includes/migrate/class-source-ninja-tables.php:118
+#: includes/migrate/class-source-wpdatatables.php:380
+#: includes/migrate/class-source-wpdatatables.php:416
+#, php-format
+msgid "Only the first %s rows are copied."
+msgstr ""
+
+#. translators: %d: table id
+#: includes/migrate/class-source-ninja-tables.php:124
+#, php-format
+msgid "Table %d"
+msgstr ""
+
+#: includes/migrate/class-source-ninja-tables.php:145
+#: includes/migrate/class-source-wpdatatables.php:399
+#: includes/migrate/class-source-wpdatatables.php:502
+msgid "The table was not found."
+msgstr ""
+
+#: includes/migrate/class-source-ninja-tables.php:181
+msgid "The rows of this table could not be read."
+msgstr ""
+
+#: includes/migrate/class-source-ninja-tables.php:184
+msgid "The source of this table gave no rows. It may need Ninja Tables Pro or an internet connection."
+msgstr ""
+
+#: includes/migrate/class-source-ninja-tables.php:316
+#: includes/migrate/class-source-supsystic.php:273
+#: includes/migrate/class-source-tablepress.php:89
+#: includes/migrate/class-source-wpdatatables.php:75
+msgid "Manual"
+msgstr ""
+
+#: includes/migrate/class-source-ninja-tables.php:318
+msgid "Table builder"
+msgstr ""
+
+#: includes/migrate/class-source-ninja-tables.php:326
+msgid "WordPress posts"
+msgstr ""
+
+#: includes/migrate/class-source-ninja-tables.php:328
+#: includes/migrate/class-source-supsystic.php:269
+#: includes/migrate/class-source-wpdatatables.php:83
+msgid "MySQL query"
+msgstr ""
+
+#: includes/migrate/class-source-ninja-tables.php:330
+msgid "Fluent Forms"
+msgstr ""
+
+#: includes/migrate/class-source-ninja-tables.php:332
+#: includes/migrate/class-source-supsystic.php:256
+msgid "WooCommerce products"
+msgstr ""
+
+#: includes/migrate/class-source-ninja-tables.php:334
+msgid "WooCommerce reviews"
+msgstr ""
+
+#: includes/migrate/class-source-ninja-tables.php:336
+msgid "FluentCart"
+msgstr ""
+
+#: includes/migrate/class-source-ninja-tables.php:338
+msgid "Connected data"
+msgstr ""
+
+#: includes/migrate/class-source-ninja-tables.php:451
+msgid "Source is a CSV address: the rows are copied once. Nitida Tables Pro can keep it in sync."
+msgstr ""
+
+#: includes/migrate/class-source-ninja-tables.php:455
+msgid "Source is a Google Sheets address: the rows are copied once. Nitida Tables Pro can keep it in sync."
+msgstr ""
+
+#: includes/migrate/class-source-ninja-tables.php:462
+msgid "Source is live data (a query, posts or form entries): the rows are copied once as they are now."
+msgstr ""
+
+#: includes/migrate/class-source-ninja-tables.php:465
+msgid "Built with the table builder: cell text, links and images are copied, the layout is not. The first row is a normal row."
+msgstr ""
+
+#: includes/migrate/class-source-ninja-tables.php:466
+msgid "Merged cells are split."
+msgstr ""
+
+#: includes/migrate/class-source-ninja-tables.php:467
+msgid "Icons, shortcodes and other special cell parts are left out."
+msgstr ""
+
+#: includes/migrate/class-source-ninja-tables.php:470
+msgid "Formula cells are copied as they are stored; they are not calculated."
+msgstr ""
+
+#: includes/migrate/class-source-ninja-tables.php:473
+msgid "Custom CSS for this table is not carried over."
+msgstr ""
+
+#: includes/migrate/class-source-ninja-tables.php:477
+msgid "Column formats such as date or image types are not carried; values are copied as stored."
+msgstr ""
+
+#. translators: %s: number of rows kept
+#: includes/migrate/class-source-ninja-tables.php:487
+#, php-format
+msgid "Only the first %s rows were copied."
+msgstr ""
+
+#: includes/migrate/class-source-supsystic.php:40
+msgid "Formulas become their calculated values and merged cells are split. WooCommerce product tables and pricing tables cannot be moved. Shortcodes that show only a part of a table or a single cell are not taken over."
+msgstr ""
+
+#: includes/migrate/class-source-supsystic.php:119
+msgid "WooCommerce product tables are built from your products and cannot be moved."
+msgstr ""
+
+#: includes/migrate/class-source-supsystic.php:120
+msgid "Pricing tables are layouts, not data tables, and cannot be moved."
+msgstr ""
+
+#: includes/migrate/class-source-supsystic.php:123
+msgid "The table has no rows."
+msgstr ""
+
+#: includes/migrate/class-source-supsystic.php:130
+#: includes/migrate/class-source-supsystic.php:209
+#: includes/migrate/class-source-tablepress.php:108
+msgid "The data could not be read."
+msgstr ""
+
+#: includes/migrate/class-source-supsystic.php:153
+#: includes/migrate/class-source-supsystic.php:217
+#: includes/migrate/class-source-supsystic.php:218
+msgid "Merged cells are split; the value stays in the first cell."
+msgstr ""
+
+#: includes/migrate/class-source-supsystic.php:156
+msgid "This table is fed from another source; its current rows are copied once and will not update."
+msgstr ""
+
+#: includes/migrate/class-source-supsystic.php:160
+msgid "Only the first header row becomes the header; the other header rows become normal rows."
+msgstr ""
+
+#: includes/migrate/class-source-supsystic.php:163
+msgid "Footer rows are kept as normal rows."
+msgstr ""
+
+#: includes/migrate/class-source-supsystic.php:166
+#: includes/migrate/class-source-supsystic.php:220
+#: includes/migrate/class-source-supsystic.php:221
+msgid "Custom design and cell styles are not carried over."
+msgstr ""
+
+#: includes/migrate/class-source-supsystic.php:170
+#: includes/migrate/class-source-wpdatatables.php:324
+msgid "Conditional formatting is not carried over."
+msgstr ""
+
+#: includes/migrate/class-source-supsystic.php:173
+msgid "Charts are not carried over."
+msgstr ""
+
+#. translators: %d: row limit
+#: includes/migrate/class-source-supsystic.php:177
+#, php-format
+msgid "Only the first %d rows are copied."
+msgstr ""
+
+#: includes/migrate/class-source-supsystic.php:190
+#: includes/migrate/class-source-supsystic.php:194
+msgid "The table could not be found."
+msgstr ""
+
+#: includes/migrate/class-source-supsystic.php:200
+msgid "This kind of table cannot be moved."
+msgstr ""
+
+#: includes/migrate/class-source-supsystic.php:215
+msgid "Formulas are copied as their calculated values."
+msgstr ""
+
+#: includes/migrate/class-source-supsystic.php:224
+msgid "Cell comments are not carried over."
+msgstr ""
+
+#: includes/migrate/class-source-supsystic.php:227
+msgid "Hidden columns are left out."
+msgstr ""
+
+#: includes/migrate/class-source-supsystic.php:259
+msgid "Pricing table"
+msgstr ""
+
+#: includes/migrate/class-source-tablepress.php:50
+msgid "Tables keep their numbers, so [table id=N] shortcodes show the Nitida copies without editing posts. Afterwards deactivate TablePress but do not delete it: deleting TablePress also deletes its tables."
+msgstr ""
+
+#: includes/migrate/class-source-tablepress.php:62
+msgid "The table name shown above the table is not carried over; add it as a heading in the post if you need it."
+msgstr ""
+
+#: includes/migrate/class-source-tablepress.php:68
+msgid "Formulas are calculated by Nitida Tables; check the results in the preview."
+msgstr ""
+
+#. translators: %d: table number
+#: includes/migrate/class-source-tablepress.php:81
+#, php-format
+msgid "Nitida table %d already uses this number for another table."
+msgstr ""
+
+#: includes/migrate/class-source-tablepress.php:104
+msgid "The TablePress table is missing."
+msgstr ""
+
+#: includes/migrate/class-source-wpdatatables.php:64
+msgid "Simple and manual tables are copied from the database and do not need wpDataTables. Tables built from files, Google Sheets, JSON or MySQL queries are copied once as they are now and need wpDataTables active. Charts are not moved."
+msgstr ""
+
+#: includes/migrate/class-source-wpdatatables.php:74
+msgid "Simple table"
+msgstr ""
+
+#: includes/migrate/class-source-wpdatatables.php:77
+msgid "Excel file"
+msgstr ""
+
+#: includes/migrate/class-source-wpdatatables.php:78
+msgid "XML"
+msgstr ""
+
+#: includes/migrate/class-source-wpdatatables.php:81
+msgid "Serialized PHP"
+msgstr ""
+
+#: includes/migrate/class-source-wpdatatables.php:85
+msgid "Other"
+msgstr ""
+
+#: includes/migrate/class-source-wpdatatables.php:92
+msgid "Source is a MySQL query: the current rows are copied once; the query itself is not carried over."
+msgstr ""
+
+#: includes/migrate/class-source-wpdatatables.php:94
+msgid "Source is a Google Sheet: the current rows are copied once and are not kept in sync."
+msgstr ""
+
+#: includes/migrate/class-source-wpdatatables.php:97
+msgid "Source is a file: the current rows are copied once and are not kept in sync."
+msgstr ""
+
+#: includes/migrate/class-source-wpdatatables.php:102
+msgid "Source is external data: the current rows are copied once and are not kept in sync."
+msgstr ""
+
+#: includes/migrate/class-source-wpdatatables.php:323
+msgid "Formula columns are copied as values."
+msgstr ""
+
+#: includes/migrate/class-source-wpdatatables.php:325
+msgid "Front-end editing is not carried over."
+msgstr ""
+
+#: includes/migrate/class-source-wpdatatables.php:326
+msgid "Charts built on this table are not moved."
+msgstr ""
+
+#: includes/migrate/class-source-wpdatatables.php:354
+#: includes/migrate/class-source-wpdatatables.php:437
+msgid "Merged cells are not carried over."
+msgstr ""
+
+#: includes/migrate/class-source-wpdatatables.php:359
+#: includes/migrate/class-source-wpdatatables.php:425
+#: includes/migrate/class-source-wpdatatables.php:453
+msgid "The data of this table is missing."
+msgstr ""
+
+#: includes/migrate/class-source-wpdatatables.php:366
+#: includes/migrate/class-source-wpdatatables.php:371
+#: includes/migrate/class-source-wpdatatables.php:498
+msgid "Activate wpDataTables to read this table."
+msgstr ""
+
+#: includes/migrate/class-source-wpdatatables.php:374
+#: includes/migrate/class-source-wpdatatables.php:499
+msgid "This table type needs a wpDataTables add-on that is not available."
+msgstr ""
+
+#: includes/migrate/class-source-wpdatatables.php:376
+msgid "Server-side processing is off after the move; all rows are copied."
+msgstr ""
+
+#: includes/migrate/class-source-wpdatatables.php:438
+msgid "Cell colors and fonts are not carried over."
+msgstr ""
+
+#: includes/migrate/class-source-wpdatatables.php:484
+msgid "Some formula cells could not be calculated and are empty."
+msgstr ""
+
+#. translators: %s: error message from wpDataTables
+#: includes/migrate/class-source-wpdatatables.php:511
+#, php-format
+msgid "wpDataTables could not load this table: %s"
+msgstr ""
+
+#: includes/migrate/class-source-wpdatatables.php:535
+msgid "This table loads its rows on demand (server-side processing); turn that off in wpDataTables and try again."
+msgstr ""
+
+#: assets/admin/editor.js:27
+msgid "Text"
+msgstr ""
+
+#: assets/admin/editor.js:30
+msgid "Link"
+msgstr ""
+
+#: assets/admin/editor.js:31
+msgid "Key value"
+msgstr ""
+
+#: assets/admin/editor.js:32
+msgid "Auto"
+msgstr ""
+
+#: assets/admin/editor.js:118
+#, js-format
+msgid "Table detected: %1$d rows, %2$d columns. Links, bold and italic text and line breaks are kept."
+msgstr ""
+
+#: assets/admin/editor.js:119
+#, js-format
+msgid "%d link found."
+msgid_plural "%d links found."
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/admin/editor.js:455
+msgid "Cells in the header row cannot be merged with cells below it."
+msgstr ""
+
+#: assets/admin/editor.js:463
+msgid "Some of the selected cells contain text. Merging keeps only the text of the top-left cell. Continue?"
+msgstr ""
+
+#: assets/admin/editor.js:500
+msgid "Merged with the cell to the left"
+msgstr ""
+
+#: assets/admin/editor.js:500
+msgid "Merged with the cell above"
+msgstr ""
+
+#: assets/admin/editor.js:512
+msgid "Formula, calculated on the page. See the preview for the result."
+msgstr ""
+
+#: assets/admin/editor.js:522
+msgid "HTML"
+msgstr ""
+
+#: assets/admin/editor.js:564
+#: assets/admin/editor.js:590
+msgid "hidden"
+msgstr ""
+
+#. translators: %s: column letter, for example A
+#: assets/admin/editor.js:574
+#, js-format
+msgid "Column %s menu"
+msgstr ""
+
+#: assets/admin/editor.js:591
+msgid "Header"
+msgstr ""
+
+#. translators: %s: row label, for example 3 or Header
+#: assets/admin/editor.js:600
+#, js-format
+msgid "Row %s menu"
+msgstr ""
+
+#. translators: 1: cell reference such as B3, 2: text of the column header
+#: assets/admin/editor.js:651
+#, js-format
+msgid "%1$s, %2$s"
+msgstr ""
+
+#: assets/admin/editor.js:677
+msgid "Saving..."
+msgstr ""
+
+#: assets/admin/editor.js:678
+msgid "Could not save"
+msgstr ""
+
+#: assets/admin/editor.js:696
+msgid "Download my draft as CSV"
+msgstr ""
+
+#: assets/admin/editor.js:702
+msgid "Reload the page"
+msgstr ""
+
+#: assets/admin/editor.js:782
+msgid "This table was changed while you were editing it."
+msgstr ""
+
+#: assets/admin/editor.js:784
+msgid "Could not save. Check your connection and try again."
+msgstr ""
+
+#: assets/admin/editor.js:791
+msgid "Could not save. Check your connection and try again. Your changes are still on this page."
+msgstr ""
+
+#: assets/admin/editor.js:1042
+msgid "Insert row above"
+msgstr ""
+
+#: assets/admin/editor.js:1043
+msgid "Insert row below"
+msgstr ""
+
+#: assets/admin/editor.js:1044
+msgid "Duplicate row"
+msgstr ""
+
+#: assets/admin/editor.js:1046
+msgid "Move up"
+msgstr ""
+
+#: assets/admin/editor.js:1047
+msgid "Move down"
+msgstr ""
+
+#: assets/admin/editor.js:1048
+msgid "Show row"
+msgstr ""
+
+#: assets/admin/editor.js:1048
+msgid "Hide row"
+msgstr ""
+
+#: assets/admin/editor.js:1050
+msgid "Delete row"
+msgstr ""
+
+#: assets/admin/editor.js:1055
+msgid "Insert column left"
+msgstr ""
+
+#: assets/admin/editor.js:1056
+msgid "Insert column right"
+msgstr ""
+
+#: assets/admin/editor.js:1057
+msgid "Duplicate column"
+msgstr ""
+
+#: assets/admin/editor.js:1065
+msgid "Move left"
+msgstr ""
+
+#: assets/admin/editor.js:1066
+msgid "Move right"
+msgstr ""
+
+#: assets/admin/editor.js:1067
+msgid "Show column"
+msgstr ""
+
+#: assets/admin/editor.js:1067
+msgid "Hide column"
+msgstr ""
+
+#: assets/admin/editor.js:1069
+msgid "Column type"
+msgstr ""
+
+#: assets/admin/editor.js:1078
+msgid "Delete column"
+msgstr ""
+
+#: assets/admin/editor.js:1087
+msgid "Export as CSV"
+msgstr ""
+
+#: assets/admin/editor.js:1088
+msgid "Export as JSON"
+msgstr ""
+
+#: assets/admin/editor.js:1169
+msgid "The cells of this table will be replaced with the file. You can undo this until you save. Continue?"
+msgstr ""
+
+#: assets/admin/editor.js:1180
+msgid "The file could not be read."
+msgstr ""
+
+#: assets/admin/editor.js:1184
+msgid "The file could not be read. Check your connection and try again."
+msgstr ""
+
+#: assets/admin/editor.js:1202
+msgid "The preview could not be created."
+msgstr ""
+
+#: assets/admin/list.js:89
+msgid "Sorted"
+msgstr ""
+
+#: assets/admin/list.js:127
+#, js-format
+msgid "%d selected"
+msgid_plural "%d selected"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/admin/list.js:129
+#, js-format
+msgid "Move %d table to the trash?"
+msgid_plural "Move %d tables to the trash?"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/admin/list.js:130
+#, js-format
+msgid "%d of them is used in posts."
+msgid_plural "%d of them are used in posts."
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/admin/list.js:170
+msgid "Shortcode copied"
+msgstr ""
+
+#: assets/admin/new.js:69
+msgid "Showing the first rows and columns. The whole table will be created."
+msgstr ""
+
+#: assets/admin/new.js:74
+#, js-format
+msgid "Table detected: %1$d rows, %2$d columns."
+msgstr ""
+
+#: assets/admin/new.js:84
+#: assets/admin/new.js:85
+msgid "We could not read a table from this text."
+msgstr ""
+
+#: blocks/table/index.js:49
+msgid "Select a table"
+msgstr ""
+
+#: blocks/table/index.js:68
+msgid "No tables yet. Create or import one to get started."
+msgstr ""
+
+#: blocks/table/index.js:90
+msgid "Choose a table to display."
+msgstr ""
+
+#: blocks/table/index.js:107
+msgid "Change table"
+msgstr ""
+
+#: blocks/table/index.js:122
+msgid "Edit table"
+msgstr ""
+
+#. translators: %d: table number
+#: blocks/table/index.js:134
+#, js-format
+msgid "Table %d was not found."
+msgstr ""
+
+#: blocks/table/block.json
+msgctxt "block title"
+msgid "Nitida Table"
+msgstr ""
+
+#: blocks/table/block.json
+msgctxt "block description"
+msgid "Show a table from Nitida Tables. Responsive, sortable and searchable."
+msgstr ""
+
+#: blocks/table/block.json
+msgctxt "block keyword"
+msgid "table"
+msgstr ""
+
+#: blocks/table/block.json
+msgctxt "block keyword"
+msgid "tablepress"
+msgstr ""
+
+#: blocks/table/block.json
+msgctxt "block keyword"
+msgid "csv"
+msgstr ""
+
+#: blocks/table/block.json
+msgctxt "block keyword"
+msgid "data"
+msgstr ""
+
+#: blocks/table/block.json
+msgctxt "block keyword"
+msgid "responsive"
+msgstr ""

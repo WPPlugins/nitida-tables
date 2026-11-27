@@ -1,0 +1,127 @@
+/* Nitida Tables front end. Layout properties use !important inside .nitida-table so theme table styles cannot break the card view. */
+.nitida-table {
+	--tt-accent: var(--wp--preset--color--primary, #2563eb);
+	--tt-link: var(--tt-accent); /* Accent for text: lightened on dark surfaces for contrast. */
+	--tt-accent-soft: color-mix(in srgb, var(--tt-accent) 10%, transparent);
+	--tt-border: #e3e7ef;
+	--tt-line: #eef1f6;
+	--tt-head: #f4f6fa;
+	--tt-bg: #fff;
+	--tt-text: #1f2937; /* Explicit: the surface is light, so inherited light text from a dark theme would be unreadable. */
+	--tt-muted: #556070;
+	--tt-hover: #f7f9fd;
+	--tt-ok: #0f6e4e;
+	--tt-ok-bg: #e3f5ec;
+	--tt-radius: 12px;
+	container: nitidatable / inline-size;
+	margin: 1.2em 0 1.8em;
+	font-size: 15px;
+	line-height: 1.5;
+}
+.nitida-table, .nitida-table *, .nitida-table *::before, .nitida-table *::after { box-sizing: border-box; }
+@media (prefers-color-scheme: dark) {
+	.nitida-table.nitida-table--dark-auto { --tt-border: #2c3341; --tt-line: #252b37; --tt-head: #1c212b; --tt-bg: #151920; --tt-text: #e6e9ef; --tt-muted: #98a2b3; --tt-hover: #1b2029; --tt-ok: #5fd4a0; --tt-ok-bg: #143327; --tt-link: color-mix(in srgb, var(--tt-accent) 60%, #fff); }
+	.nitida-table.nitida-table--dark-auto.nitida-table--style-minimal { --tt-bg: transparent; --tt-text: currentColor; --tt-hover: color-mix(in srgb, currentColor 7%, transparent); }
+}
+
+.nitida-table__bar { display: flex; align-items: center; gap: 12px; margin: 0 0 10px; }
+.nitida-table .nitida-table__search {
+	flex: 1; max-width: 360px; margin: 0; height: auto; padding: 9px 12px; padding-inline-start: 36px;
+	border: 1px solid var(--tt-border); border-radius: 10px; font-size: 15px; line-height: 1.3; color: inherit; box-shadow: none;
+	background: var(--tt-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%238a94a6' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='5'/%3E%3Cpath d='m11 11 3.5 3.5'/%3E%3C/svg%3E") no-repeat 12px 50%;
+}
+[dir="rtl"] .nitida-table .nitida-table__search { background-position: calc(100% - 12px) 50%; }
+.nitida-table .nitida-table__search:focus { outline: 2px solid var(--tt-accent); outline-offset: 1px; border-color: transparent; }
+.nitida-table__bar { flex-wrap: wrap; }
+.nitida-table .nitida-table__sort {
+	display: none; flex: 1 1 100%; width: 100%; min-height: 44px; margin: 0; padding: 9px 12px; border: 1px solid var(--tt-border); border-radius: 10px;
+	background-color: var(--tt-bg); color: inherit; font: inherit; font-size: 15px; line-height: 1.3; box-shadow: none;
+}
+.nitida-table .nitida-table__sort:focus { outline: 2px solid var(--tt-accent); outline-offset: 1px; border-color: transparent; }
+.nitida-table__count { font-size: 13px; color: var(--tt-muted); white-space: nowrap; }
+
+.nitida-table__scroll { overflow-x: auto; border: 1px solid var(--tt-border); border-radius: var(--tt-radius); background: var(--tt-bg); -webkit-overflow-scrolling: touch; }
+.nitida-table .nitida-table__table { width: 100% !important; margin: 0 !important; border: 0 !important; border-collapse: collapse !important; border-spacing: 0 !important; table-layout: auto !important; background: none !important; font-size: inherit !important; }
+.nitida-table .nitida-table__table th,
+.nitida-table .nitida-table__table td {
+	padding: 9px 10px !important; font-size: 14px !important; text-align: start !important; vertical-align: top !important;
+	border: 0 !important; border-bottom: 1px solid var(--tt-line) !important; background: none !important; color: var(--tt-text) !important;
+}
+.nitida-table .nitida-table__table thead th { background: var(--tt-head) !important; font-size: 13px !important; font-weight: 700 !important; color: var(--tt-muted) !important; line-height: 1.35; white-space: normal !important; }
+.nitida-table .nitida-table__table thead th[aria-sort] { cursor: pointer; user-select: none; }
+.nitida-table .nitida-table__table thead th[aria-sort]:hover { color: var(--tt-link) !important; }
+.nitida-table .nitida-table__table thead th[aria-sort]::after { content: "\2195"; margin-inline-start: 6px; opacity: .35; font-size: 11px; }
+.nitida-table .nitida-table__table thead th[aria-sort="ascending"]::after { content: "\2191"; opacity: 1; color: var(--tt-link); }
+.nitida-table .nitida-table__table thead th[aria-sort="descending"]::after { content: "\2193"; opacity: 1; color: var(--tt-link); }
+.nitida-table .nitida-table__table thead th:focus-visible { outline: 2px solid var(--tt-accent); outline-offset: -2px; }
+.nitida-table .nitida-table__table tbody tr:last-child td { border-bottom: 0 !important; }
+.nitida-table .nitida-table__table tbody tr:hover td { background: var(--tt-hover) !important; }
+.nitida-table .nitida-table__table tr[hidden] { display: none !important; }
+
+.nitida-table .nitida-table__table td.tt-col--title { font-weight: 600 !important; min-width: 9.5em; }
+.nitida-table .nitida-table__table td.tt-col--key { font-weight: 600 !important; font-variant-numeric: tabular-nums; white-space: nowrap !important; -webkit-user-select: all; user-select: all; }
+.nitida-table .nitida-table__table td.tt-col--number,
+.nitida-table .nitida-table__table td.tt-col--date { font-variant-numeric: tabular-nums; white-space: nowrap !important; }
+.nitida-table .nitida-table__table td.tt-col--link a { display: inline-block; padding: 2px 10px; border: 1px solid var(--tt-border); border-radius: 999px; font-size: 13px; text-decoration: none; white-space: nowrap; color: var(--tt-link); }
+.nitida-table .nitida-table__table td.tt-col--link a:hover { background: var(--tt-accent-soft); border-color: var(--tt-accent); }
+.nitida-table .nitida-table__table td[data-highlight]::after {
+	content: attr(data-highlight); display: inline-block; margin-inline-start: 8px; padding: 1px 8px; border-radius: 999px;
+	background: var(--tt-ok-bg); color: var(--tt-ok); font-size: 11px; font-weight: 700; line-height: 1.6; vertical-align: 1px; white-space: nowrap;
+}
+
+
+/* Empty search state: shown below the table (the header stays); on phones it replaces the cards. */
+.nitida-table__empty:empty { display: none; }
+.nitida-table__empty { padding: 22px 12px; text-align: center; color: var(--tt-muted); border: 1px solid var(--tt-border); border-top: 0; border-radius: 0 0 var(--tt-radius) var(--tt-radius); background: var(--tt-bg); }
+.nitida-table__empty p { margin: 0 0 10px; }
+.nitida-table__empty .nitida-table__clear { padding: 7px 16px; border: 1px solid var(--tt-border); border-radius: 999px; background: none; color: var(--tt-link); font: inherit; font-size: 14px; cursor: pointer; }
+.nitida-table__empty .nitida-table__clear:hover { background: var(--tt-accent-soft); border-color: var(--tt-accent); }
+.nitida-table__empty .nitida-table__clear:focus-visible { outline: 2px solid var(--tt-accent); outline-offset: 2px; }
+.nitida-table--empty .nitida-table__scroll { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+
+/* Styles (settings: style, density, header). */
+.nitida-table--style-striped { --tt-stripe: #f8fafc; }
+.nitida-table--style-striped .nitida-table__table tbody tr:nth-child(even) td { background: var(--tt-stripe) !important; }
+.nitida-table--style-bordered .nitida-table__table th,
+.nitida-table--style-bordered .nitida-table__table td { border: 1px solid var(--tt-line) !important; }
+/* Minimal has no surface of its own: it uses the theme's background and text color, so it works on light and dark themes. */
+.nitida-table--style-minimal { --tt-bg: transparent; --tt-text: currentColor; --tt-hover: color-mix(in srgb, currentColor 7%, transparent); }
+.nitida-table--style-minimal .nitida-table__scroll { border: 0; border-radius: 0; background: none; }
+.nitida-table--style-minimal .nitida-table__table thead th { color: color-mix(in srgb, currentColor 75%, transparent) !important; }
+.nitida-table--style-minimal .nitida-table__table thead th[aria-sort]:hover { color: var(--tt-link) !important; }
+.nitida-table--style-minimal .nitida-table__table thead th { background: none !important; border-bottom: 2px solid var(--tt-border) !important; }
+.nitida-table--compact .nitida-table__table th,
+.nitida-table--compact .nitida-table__table td { padding: 6px 8px !important; font-size: 13px !important; }
+.nitida-table--head-accent .nitida-table__table thead th { background: var(--tt-accent) !important; color: #fff !important; }
+.nitida-table--head-accent .nitida-table__table thead th[aria-sort]:hover { color: #fff !important; opacity: .9; }
+.nitida-table--head-accent .nitida-table__table thead th[aria-sort="ascending"]::after,
+.nitida-table--head-accent .nitida-table__table thead th[aria-sort="descending"]::after { color: #fff; }
+
+/* Merged cells: a copy of the anchor's value for card mode only (table layout skips it, so columns stay aligned). */
+.nitida-table__table td.tt-span-copy { display: none; }
+
+/* Cards on narrow screens. The same rules are added for narrow containers by Renderer::cards_css() (the width is a setting). */
+@media (max-width: 720px) {
+	/* cards:start */
+	.nitida-table:not(.nitida-table--no-cards) .nitida-table__sort { display: block; }
+	.nitida-table:not(.nitida-table--no-cards) .nitida-table__search { max-width: none; }
+	.nitida-table:not(.nitida-table--no-cards) .nitida-table__scroll { overflow: visible; border: 0; border-radius: 0; background: none; }
+	.nitida-table:not(.nitida-table--no-cards) .nitida-table__table, .nitida-table:not(.nitida-table--no-cards) .nitida-table__table tbody, .nitida-table:not(.nitida-table--no-cards) .nitida-table__table tr, .nitida-table:not(.nitida-table--no-cards) .nitida-table__table td { display: block !important; width: 100% !important; }
+	.nitida-table:not(.nitida-table--no-cards) .nitida-table__table thead { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap; }
+	.nitida-table:not(.nitida-table--no-cards) .nitida-table__table tr { border: 1px solid var(--tt-border) !important; border-radius: var(--tt-radius) !important; padding: 10px 14px !important; margin: 0 0 10px !important; background: var(--tt-bg) !important; }
+	.nitida-table:not(.nitida-table--no-cards) .nitida-table__table tr[hidden] { display: none !important; }
+	.nitida-table:not(.nitida-table--no-cards) .nitida-table__table td { display: table !important; table-layout: fixed; background: none !important; padding: 5px 0 !important; border: 0 !important; overflow-wrap: anywhere; white-space: normal !important; }
+	.nitida-table:not(.nitida-table--no-cards) .nitida-table__table td::before { content: attr(data-label); display: table-cell; width: 42%; padding-inline-end: 3%; vertical-align: top; color: var(--tt-muted); font-size: 13px; font-weight: 500; line-height: 1.5; overflow-wrap: anywhere; }
+	.nitida-table:not(.nitida-table--no-cards) .nitida-table__table td.tt-span-copy { display: table !important; }
+	.nitida-table:not(.nitida-table--no-cards) .nitida-table__table td:empty { display: none !important; }
+	.nitida-table:not(.nitida-table--no-cards) .nitida-table__table td:not([data-label]) { display: block !important; }
+	.nitida-table:not(.nitida-table--no-cards) .nitida-table__table td.tt-col--title { padding: 2px 0 9px !important; margin: 0 0 5px !important; border-bottom: 1px solid var(--tt-line) !important; font-size: 16px !important; font-weight: 700 !important; }
+	.nitida-table:not(.nitida-table--no-cards) .nitida-table__table td.tt-col--title::before { content: none; }
+	.nitida-table:not(.nitida-table--no-cards) .nitida-table__table td.tt-col--title { display: block !important; }
+	.nitida-table:not(.nitida-table--no-cards) .nitida-table__table td.tt-col--key { font-size: 16px !important; white-space: normal !important; }
+	.nitida-table:not(.nitida-table--no-cards) .nitida-table__table tbody tr:hover td { background: none !important; }
+	/* Cards outside the screen skip layout and paint until they come near: long tables stay fast on phones. */
+	.nitida-table:not(.nitida-table--no-cards) .nitida-table__table tbody tr { content-visibility: auto; contain-intrinsic-size: auto var(--tt-card-h, 13rem); }
+	.nitida-table:not(.nitida-table--no-cards) .nitida-table__empty { border: 1px solid var(--tt-border); border-radius: var(--tt-radius); }
+	/* cards:end */
+}

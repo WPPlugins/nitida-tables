@@ -1,0 +1,77 @@
+/* Nitida Tables: Pro prompts and the Upgrade page. Uses the tokens of admin.css. */
+.tt-preview-banner { border-inline-start-color: #7c3aed; }
+.tt-upsell { display: flex; flex-wrap: nowrap; align-items: flex-start; gap: 12px; border-inline-start-color: #7c3aed; background: linear-gradient(90deg, #f5f0ff, #fff 60%); }
+.tt-upsell-ic { color: #6d28d9; margin-top: 2px; flex: 0 0 auto; }
+.tt-upsell-body { flex: 1 1 auto; min-width: 0; }
+.tt-upsell-actions { display: flex; gap: 8px; flex: 0 0 auto; align-items: center; }
+.tt-upsell-card { background: linear-gradient(180deg, #f5f0ff, #fff 70%); border-color: #ddd0fb; }
+.tt-upsell-list { list-style: none; margin: 0 0 12px; padding: 0; }
+.tt-upsell-list li { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 8px; font-size: 13px; line-height: 1.45; }
+.tt-upsell-list .dashicons { color: #6d28d9; flex: 0 0 auto; font-size: 18px; width: 18px; height: 18px; }
+.tt-upsell-row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* Upgrade page */
+.tt-upgrade { max-width: 1080px; }
+.tt-upgrade .dashicons { font-size: 22px; width: 22px; height: 22px; }
+.tt-up-hero { background: linear-gradient(135deg, #eaf1ff 0%, #f3ecff 100%); border: 1px solid #d9e0f5; border-radius: 16px; padding: 40px 32px; margin: 0 0 16px; }
+.tt-up-herotext { max-width: 680px; }
+.tt-up-kicker { margin: 0 0 8px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #5b21b6; }
+.tt-wrap .tt-up-title { font-size: 32px; line-height: 1.2; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--tt-text); margin: 0 0 12px; }
+.tt-up-lead { font-size: 16px; line-height: 1.6; color: #3b4457; margin: 0 0 20px; }
+.tt-up-heroact { display: flex; gap: 10px; flex-wrap: wrap; }
+.tt-up-fine { margin: 12px 0 0; font-size: 13px; color: var(--tt-muted); }
+.tt-upgrade .tt-up-cta { height: 40px; padding: 0 18px; font-size: 14px; }
+.tt-upgrade .tt-btn { text-decoration: none; }
+.tt-wrap .tt-up-h2 { font-size: 20px; text-transform: none; letter-spacing: 0; color: var(--tt-text); margin: 32px 0 14px; font-weight: 650; }
+.tt-up-sub { margin: -6px 0 14px; font-size: 14px; }
+.tt-up-outcomes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.tt-up-outcomes li { padding: 20px; margin: 0; }
+.tt-upgrade h3 { margin: 8px 0 6px; font-size: 16px; font-weight: 650; color: var(--tt-text); }
+.tt-upgrade p { margin: 0; }
+.tt-up-outcomes p, .tt-up-feature p { color: #3b4457; font-size: 14px; line-height: 1.55; }
+.tt-up-outcomes .dashicons, .tt-up-feature .dashicons { color: #5b21b6; background: #efe8ff; border-radius: 10px; box-sizing: content-box; padding: 9px; }
+.tt-up-features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.tt-up-feature { padding: 20px; margin: 0; }
+.tt-up-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tt-up-table th, .tt-up-table td { padding: 12px 16px; border-bottom: 1px solid var(--tt-line); text-align: start; vertical-align: middle; }
+.tt-up-table thead th { background: #fafbfd; font-size: 13px; color: var(--tt-muted); }
+.tt-up-table tbody th { font-weight: 500; color: var(--tt-text); }
+.tt-up-table th:nth-child(n+2), .tt-up-table td { text-align: center; width: 90px; }
+.tt-up-table tbody tr:last-child > * { border-bottom: 0; }
+.tt-up-yes { color: #067647; }
+.tt-up-no { color: var(--tt-muted); font-weight: 700; }
+.tt-up-compare { overflow: hidden; }
+.tt-up-tiers { list-style: none; margin: 0 0 16px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.tt-up-tier { padding: 22px; margin: 0; text-align: center; }
+.tt-up-tier.is-featured { border-color: #7c3aed; box-shadow: 0 0 0 1px #7c3aed, 0 8px 24px rgba(124, 58, 237, .12); }
+.tt-up-tier h3 { margin: 0 0 8px; }
+.tt-up-price { margin: 0 0 16px; color: var(--tt-muted); font-size: 14px; }
+.tt-up-price strong { font-size: 34px; color: var(--tt-text); font-weight: 700; }
+.tt-up-lifetime { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 18px 20px 18px 20px; background: linear-gradient(90deg, #f5f0ff, #fff 70%); border-color: #ddd0fb; }
+.tt-up-ribbon { display: inline-block; align-self: flex-start; padding: 3px 10px; border-radius: 99px; background: #6d28d9; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.tt-up-lifetime > div { flex: 1 1 220px; }
+.tt-up-faq { padding: 4px 20px; }
+.tt-up-faq details { border-bottom: 1px solid var(--tt-line); padding: 14px 0; }
+.tt-up-faq details:last-child { border-bottom: 0; }
+.tt-up-faq summary { cursor: pointer; font-weight: 600; font-size: 14.5px; color: var(--tt-text); }
+.tt-up-faq details p { margin-top: 8px; color: #3b4457; font-size: 14px; line-height: 1.6; }
+.tt-up-closing { text-align: center; margin: 32px 0 8px; padding: 32px 20px; border-radius: 16px; background: linear-gradient(135deg, #eaf1ff 0%, #f3ecff 100%); border: 1px solid #d9e0f5; }
+.tt-wrap .tt-up-closing h2 { font-size: 22px; text-transform: none; letter-spacing: 0; color: var(--tt-text); margin: 0 0 6px; }
+.tt-up-closing p { margin: 0 0 16px; color: #3b4457; }
+
+@media (max-width: 900px) {
+	.tt-up-outcomes, .tt-up-tiers, .tt-up-features { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 782px) {
+	.tt-upsell { flex-wrap: wrap; }
+	.tt-upsell-body { flex-basis: calc(100% - 40px); }
+	.tt-upsell-actions { width: 100%; }
+	.tt-upsell .tt-btn, .tt-upsell-card .tt-btn, .tt-upgrade .tt-btn { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+	.tt-up-hero { padding: 28px 18px; }
+	.tt-wrap .tt-up-title { font-size: 26px; }
+	.tt-up-heroact .tt-btn, .tt-up-tier .tt-btn, .tt-up-closing .tt-btn { flex: 1 1 100%; }
+	.tt-up-faq summary { padding: 6px 0; }
+	.tt-up-table th, .tt-up-table td { padding: 10px; }
+	.tt-up-table th:nth-child(n+2), .tt-up-table td { width: 56px; }
+}
+.tt-up-feature:last-child:nth-child(odd) { grid-column: 1 / -1; }

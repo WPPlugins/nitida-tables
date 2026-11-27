@@ -1,0 +1,16 @@
+.nitida-tables-placeholder .components-placeholder__fieldset {
+	align-items: flex-start;
+}
+.nitida-tables-placeholder__field {
+	width: 100%;
+	max-width: 420px;
+}
+.nitida-tables-placeholder__links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 16px;
+	margin-top: 12px;
+}
+.nitida-tables-placeholder__links a {
+	text-decoration: none;
+}

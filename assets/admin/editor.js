@@ -11,7 +11,8 @@
 	};
 
 	var C = window.nitidaTablesAdmin || {};
-	var TYPES = ['auto', 'text', 'number', 'date', 'link', 'key'];
+	var TYPES = ['auto', 'text', 'number', 'date', 'link', 'key', 'image', 'button'];
+	var SHOWS = ['all', 'wide', 'phone'];
 
 	function q(s, r) { return (r || document).querySelector(s); }
 	function qa(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
@@ -29,7 +30,17 @@
 			case 'date': return __('Date', 'nitida-tables');
 			case 'link': return __('Link', 'nitida-tables');
 			case 'key': return __('Key value', 'nitida-tables');
+			case 'image': return __('Image', 'nitida-tables');
+			case 'button': return __('Button', 'nitida-tables');
 			default: return __('Auto', 'nitida-tables');
+		}
+	}
+
+	function showLabel(t) {
+		switch (t) {
+			case 'wide': return __('Table only', 'nitida-tables');
+			case 'phone': return __('Phone cards only', 'nitida-tables');
+			default: return __('Table and phone cards', 'nitida-tables');
 		}
 	}
 
@@ -186,6 +197,7 @@
 		var k;
 		for (k in (T.options || {})) { if (Object.prototype.hasOwnProperty.call(T.options, k)) { S.options[k] = T.options[k]; } }
 		S.options.column_types = Array.isArray(S.options.column_types) ? S.options.column_types.slice() : [];
+		S.options.column_show = Array.isArray(S.options.column_show) ? S.options.column_show.slice() : [];
 
 		var undo = [], redo = [];
 		var committed = '';
@@ -214,11 +226,14 @@
 			var ct = S.options.column_types;
 			for (c = 0; c < cols; c++) { ct[c] = TYPES.indexOf(ct[c]) !== -1 ? ct[c] : 'auto'; }
 			ct.length = cols;
+			var cs = S.options.column_show;
+			for (c = 0; c < cols; c++) { cs[c] = SHOWS.indexOf(cs[c]) !== -1 ? cs[c] : 'all'; }
+			cs.length = cols;
 		}
-		function snap() { return JSON.stringify({ d: S.data, v: S.vis, t: S.options.column_types }); }
+		function snap() { return JSON.stringify({ d: S.data, v: S.vis, t: S.options.column_types, s: S.options.column_show }); }
 		function restore(s) {
 			var o = JSON.parse(s);
-			S.data = o.d; S.vis = o.v; S.options.column_types = o.t || [];
+			S.data = o.d; S.vis = o.v; S.options.column_types = o.t || []; S.options.column_show = o.s || [];
 			fixModel();
 		}
 		function blankRow() {
@@ -290,20 +305,23 @@
 			var a = S.data[r]; S.data[r] = S.data[t]; S.data[t] = a;
 			var v = S.vis.rows[r]; S.vis.rows[r] = S.vis.rows[t]; S.vis.rows[t] = v;
 		}
-		function insertCol(at, visVal, type) {
+		function insertCol(at, visVal, type, show) {
 			S.data.forEach(function (row) { row.splice(at, 0, ''); });
 			S.vis.columns.splice(at, 0, visVal === 0 ? 0 : 1);
 			S.options.column_types.splice(at, 0, type || 'auto');
+			S.options.column_show.splice(at, 0, show || 'all');
 		}
 		function deleteCol(c) {
 			if (S.data[0].length <= 1) {
 				S.data.forEach(function (row) { row[0] = ''; });
 				S.options.column_types[0] = 'auto';
+				S.options.column_show[0] = 'all';
 				return;
 			}
 			S.data.forEach(function (row) { row.splice(c, 1); });
 			S.vis.columns.splice(c, 1);
 			S.options.column_types.splice(c, 1);
+			S.options.column_show.splice(c, 1);
 		}
 		function moveCol(c, d) {
 			var t = c + d;
@@ -311,6 +329,7 @@
 			S.data.forEach(function (row) { var x = row[c]; row[c] = row[t]; row[t] = x; });
 			var v = S.vis.columns[c]; S.vis.columns[c] = S.vis.columns[t]; S.vis.columns[t] = v;
 			var ct = S.options.column_types, y = ct[c]; ct[c] = ct[t]; ct[t] = y;
+			var cs = S.options.column_show, z = cs[c]; cs[c] = cs[t]; cs[t] = z;
 		}
 
 		/** Fills the grid from (r, c), adding rows and columns when the pasted block is larger. */
@@ -514,8 +533,12 @@
 			}
 			if (!/<[a-z]/i.test(v)) { return; }
 			var m = v.match(/<a\s[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/i);
+			var im = v.match(/<img\s[^>]*src=["']([^"']+)["'][^>]*>/i);
 			var txt, host = '';
-			if (m) {
+			if (im && !m) {
+				var al = im[0].match(/\salt=["']([^"']*)["']/i);
+				txt = (al && al[1].trim()) || decodeURIComponent(im[1].split('?')[0].split('/').pop() || '') || __('Image', 'nitida-tables');
+			} else if (m) {
 				txt = m[2].replace(/<[^>]+>/g, '').trim() || m[1];
 				try { host = new URL(m[1], window.location.href).hostname; } catch (e) { host = ''; }
 			} else {
@@ -523,7 +546,7 @@
 			}
 			var chip = h('div', 'tt-chip');
 			chip.setAttribute('aria-hidden', 'true');
-			chip.appendChild(h('span', 'tt-chip-ic', m ? '🔗' : '</>'));
+			chip.appendChild(h('span', 'tt-chip-ic', im && !m ? '🖼' : (m ? '🔗' : '</>')));
 			chip.appendChild(h('span', 'tt-chip-t', txt));
 			if (host) { chip.appendChild(h('span', 'tt-chip-h', host)); }
 			td.classList.add('has-html');
@@ -537,6 +560,7 @@
 				visRows: S.vis.rows.length,
 				visCols: S.vis.columns.length,
 				types: S.options.column_types.length,
+				shows: S.options.column_show.length,
 				dirty: dirty
 			}));
 		}
@@ -563,6 +587,7 @@
 				var tl = h('span', 'tt-lbl', colLabel(c));
 				if (S.vis.columns[c] === 0) { tl.appendChild(h('span', 'tt-tag', __('hidden', 'nitida-tables'))); }
 				if (S.options.column_types[c] !== 'auto') { tl.appendChild(h('span', 'tt-tag tt-tag-type', typeLabel(S.options.column_types[c]))); }
+				if (S.options.column_show[c] !== 'all') { tl.appendChild(h('span', 'tt-tag tt-tag-type', S.options.column_show[c] === 'wide' ? __('Table only', 'nitida-tables') : __('Phone only', 'nitida-tables'))); }
 				thin.appendChild(tl);
 				var cb = h('button', 'tt-mb', '▾');
 				cb.type = 'button';
@@ -616,6 +641,7 @@
 						if (bk.w > 1 || bk.h > 1) { td.classList.add('is-anchor'); }
 					}
 					decorate(td, ta);
+					if (C.media && S.options.column_types[c] === 'image' && !(head && r === 0)) { td.appendChild(imageButton(r, c)); td.classList.add('has-imgbtn'); if (S.data[r][c] === '') { td.classList.add('is-blank'); } }
 					ta.addEventListener('focus', function () { fit(this); });
 					ta.addEventListener('blur', function () { decorate(this.parentNode, this); });
 					tr.appendChild(td);
@@ -1057,7 +1083,7 @@
 					{ label: __('Duplicate column', 'nitida-tables'), run: function () {
 						mutate(function () {
 							var src = S.data.map(function (row) { return row[i]; });
-							insertCol(i + 1, S.vis.columns[i], S.options.column_types[i]);
+							insertCol(i + 1, S.vis.columns[i], S.options.column_types[i], S.options.column_show[i]);
 							S.data.forEach(function (row, ri) { row[i + 1] = src[ri]; });
 						}, { r: f.r, c: i + 1 });
 					} },
@@ -1075,10 +1101,77 @@
 					});
 				});
 				items.push('-');
+				items.push({ heading: __('Show on', 'nitida-tables') });
+				SHOWS.forEach(function (sh) {
+					items.push({
+						label: showLabel(sh), radio: true, checked: S.options.column_show[i] === sh,
+						run: function () {
+							mutate(function () { S.options.column_show[i] = sh; }, { r: f.r, c: i });
+							if (sh === 'wide' && firstVisible() === i) {
+								showBanner(__('Phone cards use the first column as the card title. With this column hidden on phones, cards will have no title.', 'nitida-tables'), false);
+							}
+						}
+					});
+				});
+				items.push('-');
 				items.push({ label: __('Delete column', 'nitida-tables'), danger: true, run: function () { mutate(function () { deleteCol(i); }, { r: f.r, c: Math.max(0, i - 1) }); } });
 				openMenu(b, items);
 			}
 		});
+
+		/** First column that is not hidden: the title of a phone card. */
+		function firstVisible() {
+			for (var i = 0; i < S.vis.columns.length; i++) { if (S.vis.columns[i] !== 0) { return i; } }
+			return 0;
+		}
+
+		/* ---- insert image (Media Library) ---- */
+
+		function imageButton(r, c) {
+			var b = h('button', 'tt-imgbtn', __('Choose image', 'nitida-tables'));
+			b.type = 'button';
+			b.tabIndex = -1; /* Keyboard: use the Insert image button in the toolbar. */
+			b.addEventListener('click', function (e) { e.preventDefault(); pickImage({ r: r, c: c }); });
+			return b;
+		}
+		function imgTag(a) {
+			var sz = (a.sizes && (a.sizes.medium_large || a.sizes.large || a.sizes.full)) || { url: a.url, width: a.width, height: a.height };
+			var t = '<img src="' + escAttr(sz.url) + '" alt="' + escAttr(a.alt || '') + '"';
+			if (sz.width && sz.height) { t += ' width="' + parseInt(sz.width, 10) + '" height="' + parseInt(sz.height, 10) + '"'; }
+			return t + ' class="wp-image-' + parseInt(a.id, 10) + '">';
+		}
+		function pickImage(at) {
+			var p = at || (sel ? { r: sel.r, c: sel.c } : cur);
+			if (!p) { showBanner(__('Click the cell where the image should go first.', 'nitida-tables'), false); return; }
+			if (!window.wp || !window.wp.media) { showBanner(__('The Media Library is not available.', 'nitida-tables'), false); return; }
+			var frame = window.wp.media({
+				title: __('Choose an image', 'nitida-tables'),
+				button: { text: __('Insert image', 'nitida-tables') },
+				library: { type: 'image' },
+				multiple: false
+			});
+			frame.on('select', function () {
+				var m = frame.state().get('selection').first();
+				if (!m) { return; }
+				var tag = imgTag(m.toJSON()), v = S.data[p.r][p.c];
+				var whole = S.options.column_types[p.c] === 'image' || v === '';
+				mutate(function () {
+					if (whole) { S.data[p.r][p.c] = tag; return; }
+					var s0 = (sel && sel.r === p.r && sel.c === p.c) ? Math.min(sel.start, v.length) : v.length;
+					var e0 = (sel && sel.r === p.r && sel.c === p.c) ? Math.min(sel.end, v.length) : v.length;
+					S.data[p.r][p.c] = v.substring(0, s0) + tag + v.substring(e0);
+				}, { r: p.r, c: p.c });
+			});
+			frame.open();
+		}
+		var imgBtn = q('#tt-img-btn', root);
+		if (imgBtn) {
+			imgBtn.addEventListener('click', function () {
+				var ae = document.activeElement;
+				if (isCell(ae)) { rememberSel(ae); }
+				pickImage();
+			});
+		}
 
 		var exportBtn = q('#tt-export-btn', root);
 		exportBtn.addEventListener('click', function () {
@@ -1175,6 +1268,7 @@
 						S.data = res.data.data;
 						S.vis = { rows: [], columns: [] };
 						S.options.column_types = [];
+						S.options.column_show = [];
 					}, { r: 0, c: 0 });
 				} else {
 					showBanner((res && res.data && res.data.error) || __('The file could not be read.', 'nitida-tables'), false);

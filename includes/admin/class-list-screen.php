@@ -58,14 +58,17 @@ final class ListScreen {
 			. '<a class="tt-btn tt-btn-primary" href="' . esc_url( $new ) . '">' . esc_html__( 'Add new', 'nitida-tables' ) . '</a>';
 		call_user_func( $head, __( 'Tables', 'nitida-tables' ), $actions );
 
-		$pending = Migrate::pending()['tables'];
-		if ( $ids ) {
+		// The guide covers the migration hint and replaces the empty state; either one comes back when the guide is hidden.
+		$guide = Onboarding::render( ! $ids );
+		if ( $ids && ! $guide ) {
 			MigrateAdmin::notice();
 		}
 		CoreNotice::render();
 
 		if ( ! $ids ) {
-			self::render_empty( $new, $imp, $pending );
+			if ( ! $guide ) {
+				self::render_empty( $new, $imp, Migrate::pending()['tables'] );
+			}
 			return;
 		}
 

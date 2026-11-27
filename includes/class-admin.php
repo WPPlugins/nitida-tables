@@ -232,12 +232,17 @@ final class Admin {
 			'nonce'       => wp_create_nonce( 'nitida_tables_admin' ),
 			'globalLabel' => Settings::highlight_label(),
 			'table'       => null,
+			'media'       => false,
 		);
 		$page   = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$action = isset( $_GET['action'] ) ? sanitize_key( wp_unslash( $_GET['action'] ) ) : 'list'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		if ( self::SLUG === $page && 'edit' === $action && current_user_can( Settings::capability() ) ) {
 			$t = Store::get( isset( $_GET['id'] ) ? absint( $_GET['id'] ) : 0 ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			if ( $t ) {
+				if ( current_user_can( 'upload_files' ) ) {
+					wp_enqueue_media(); // The "Insert image" picker in the editor.
+					$cfg['media'] = true;
+				}
 				$cfg['table'] = array(
 					'id'          => $t['id'],
 					'name'        => $t['name'],
@@ -260,6 +265,7 @@ final class Admin {
 	/** Styles and script of the All tables screen. */
 	private static function enqueue_list() {
 		wp_enqueue_style( 'nitida-tables-list', NITIDA_TABLES_URL . 'assets/admin/list.css', array( 'nitida-tables-admin' ), NITIDA_TABLES_VERSION );
+		wp_enqueue_style( 'nitida-tables-onboarding', NITIDA_TABLES_URL . 'assets/admin/onboarding.css', array( 'nitida-tables-list' ), NITIDA_TABLES_VERSION );
 		wp_enqueue_script( 'nitida-tables-list', NITIDA_TABLES_URL . 'assets/admin/list.js', array( 'wp-i18n', 'nitida-tables-admin' ), NITIDA_TABLES_VERSION, array( 'in_footer' => true ) );
 		wp_set_script_translations( 'nitida-tables-list', 'nitida-tables', NITIDA_TABLES_DIR . 'languages' );
 	}
@@ -1048,6 +1054,9 @@ final class Admin {
 		echo '<button type="button" class="tt-btn" id="tt-redo" title="' . esc_attr__( 'Redo (Ctrl+Shift+Z)', 'nitida-tables' ) . '">' . esc_html__( 'Redo', 'nitida-tables' ) . '</button>';
 		echo '<span class="tt-sep"></span>';
 		echo '<button type="button" class="tt-btn" id="tt-link-btn" aria-expanded="false" aria-controls="tt-linkpop">' . esc_html__( 'Insert link', 'nitida-tables' ) . '</button>';
+		if ( current_user_can( 'upload_files' ) ) {
+			echo '<button type="button" class="tt-btn" id="tt-img-btn" title="' . esc_attr__( 'Insert an image from the Media Library into the selected cell.', 'nitida-tables' ) . '">' . esc_html__( 'Insert image', 'nitida-tables' ) . '</button>';
+		}
 		echo '<span class="tt-sep"></span>';
 		echo '<button type="button" class="tt-btn" id="tt-merge-btn" disabled title="' . esc_attr__( 'Select two or more cells (drag, or Shift+click, or Alt+Shift+arrows), then merge them.', 'nitida-tables' ) . '">' . esc_html__( 'Merge cells', 'nitida-tables' ) . '</button>';
 		echo '<button type="button" class="tt-btn" id="tt-unmerge-btn" disabled>' . esc_html__( 'Unmerge', 'nitida-tables' ) . '</button>';

@@ -227,7 +227,7 @@ final class MigrateAdmin {
 		echo '<p class="tt-muted tt-migrate-intro">' . esc_html__( 'Nitida Tables looks for tables made with other table plugins on this site. Copy them here: the originals are not changed. With "Keep old shortcodes working" on, posts that use the old shortcodes or blocks show the Nitida copies, so no post needs editing, and you can switch back at any time.', 'nitida-tables' ) . '</p>';
 
 		do_action( 'nitida_tables_migrate_top', $scan ); // Prompts under the intro (escaped by the callback).
-		$core = class_exists( CoreNotice::class ) ? CoreNotice::stats() : array( 'tables' => 0, 'posts' => 0 );
+		$core = class_exists( CoreConvert::class ) ? CoreConvert::stats() : array( 'tables' => 0, 'posts' => 0, 'items' => array() );
 		if ( ! $scan && ! $core['tables'] ) {
 			echo '<div class="tt-card tt-empty-state"><div class="tt-empty-icon dashicons dashicons-yes-alt" aria-hidden="true"></div><h2>' . esc_html__( 'Nothing to migrate', 'nitida-tables' ) . '</h2><p class="tt-muted">' . esc_html__( 'No tables from TablePress, Ninja Tables, wpDataTables or Data Tables Generator were found on this site.', 'nitida-tables' ) . '</p></div></div>';
 			return;
@@ -262,15 +262,8 @@ final class MigrateAdmin {
 			echo '</a>';
 		}
 		if ( $core['tables'] ) {
-			$pro = defined( 'NITIDA_TABLES_PRO_VERSION' );
-			echo '<a class="tt-card tt-mtile' . ( $pro ? ' is-done' : '' ) . '" href="#tt-src-core"><span class="tt-mtile-top"><strong>' . esc_html__( 'WordPress tables', 'nitida-tables' ) . '</strong>';
-			if ( $pro ) {
-				echo '<span class="dashicons dashicons-yes-alt" aria-label="' . esc_attr__( 'Done', 'nitida-tables' ) . '"></span>';
-			}
-			echo '</span><span class="tt-mtile-num">' . (int) $core['tables'] . '</span><span class="tt-muted">' . esc_html( _n( 'wide table block', 'wide table blocks', (int) $core['tables'], 'nitida-tables' ) ) . '</span>';
-			if ( $pro ) {
-				echo wp_kses( self::bar( 1, 1 ), Kses::allowed() );
-			}
+			echo '<a class="tt-card tt-mtile" href="#tt-src-core"><span class="tt-mtile-top"><strong>' . esc_html__( 'WordPress tables', 'nitida-tables' ) . '</strong></span>';
+			echo '<span class="tt-mtile-num">' . (int) $core['tables'] . '</span><span class="tt-muted">' . esc_html( _n( 'table block', 'table blocks', (int) $core['tables'], 'nitida-tables' ) ) . '</span>';
 			/* translators: %d: posts and pages */
 			echo '<span class="tt-muted">' . esc_html( sprintf( _n( 'in %d post or page', 'in %d posts and pages', $core['posts'], 'nitida-tables' ), $core['posts'] ) ) . '</span></a>';
 		}
@@ -409,14 +402,34 @@ final class MigrateAdmin {
 	}
 
 	private static function render_core( array $core ) {
-		$pro = defined( 'NITIDA_TABLES_PRO_VERSION' );
+		$pro  = defined( 'NITIDA_TABLES_PRO_VERSION' );
+		$wide = class_exists( CoreNotice::class ) ? (int) CoreNotice::stats()['tables'] : 0;
 		echo '<section class="tt-card tt-msrc" id="tt-src-core"><div class="tt-msrc-head"><div class="tt-msrc-title"><h2>' . esc_html__( 'WordPress tables', 'nitida-tables' ) . '</h2></div></div><div class="tt-msrc-body">';
-		/* translators: 1: number of tables, 2: number of posts and pages */
-		echo '<p class="tt-msrc-advice">' . esc_html( sprintf( _n( '%1$d table block with five or more columns, in %2$d post or page. It is part of the post, so it is not copied here.', '%1$d table blocks with five or more columns, in %2$d posts and pages. They are part of each post, so they are not copied here.', (int) $core['tables'], 'nitida-tables' ), $core['tables'], $core['posts'] ) ) . '</p>';
-		if ( $pro ) {
-			echo '<div class="tt-migrate-rec tt-migrate-rec-done"><span class="dashicons dashicons-yes-alt" aria-hidden="true"></span><span>' . esc_html__( 'Nitida Tables Pro shows them as cards on phones.', 'nitida-tables' ) . ' <a href="' . esc_url( admin_url( 'admin.php?page=nitida-tables-core' ) ) . '">' . esc_html__( 'Open WordPress tables', 'nitida-tables' ) . '</a></span></div>';
-		} else {
-			echo '<div class="tt-migrate-rec tt-migrate-rec-todo"><span class="dashicons dashicons-lightbulb" aria-hidden="true"></span><span>' . esc_html__( 'On phones their columns get squeezed. Nitida Tables Pro shows them as cards on small screens and adds search and sorting, without changing your posts.', 'nitida-tables' ) . ' <a href="' . esc_url( CoreNotice::pro_url() ) . '" target="_blank" rel="noopener">' . esc_html__( 'Learn about Pro', 'nitida-tables' ) . '</a></span></div>';
+		/* translators: 1: number of table blocks, 2: number of posts and pages */
+		echo '<p class="tt-msrc-advice">' . esc_html( sprintf( _n( '%1$d table block in %2$d post or page.', '%1$d table blocks in %2$d posts and pages.', (int) $core['tables'], 'nitida-tables' ), $core['tables'], $core['posts'] ) ) . ' ';
+		echo esc_html__( 'They are part of each post, so they are not copied here. To convert one, open the post, select the table and click Convert to Nitida Table in the block toolbar. The cells carry over, and you can undo it right away.', 'nitida-tables' ) . '</p>';
+		if ( ! empty( $core['items'] ) ) {
+			$shown = array_slice( $core['items'], 0, 20 );
+			echo '<ul class="tt-core-posts">';
+			foreach ( $shown as $it ) {
+				$link = get_edit_post_link( (int) $it['id'] );
+				$name = $link ? '<a href="' . esc_url( $link ) . '">' . esc_html( $it['title'] ) . '</a>' : esc_html( $it['title'] );
+				/* translators: %d: number of table blocks in one post */
+				echo '<li>' . $name . ' <span class="tt-muted">(' . esc_html( sprintf( _n( '%d table', '%d tables', (int) $it['count'], 'nitida-tables' ), (int) $it['count'] ) ) . ')</span></li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above.
+			}
+			echo '</ul>';
+			$more = (int) $core['posts'] - count( $shown );
+			if ( $more > 0 ) {
+				/* translators: %d: number of further posts and pages */
+				echo '<p class="tt-muted">' . esc_html( sprintf( _n( 'and %d more post or page', 'and %d more posts and pages', $more, 'nitida-tables' ), $more ) ) . '</p>';
+			}
+		}
+		if ( $wide > 0 ) {
+			if ( $pro ) {
+				echo '<div class="tt-migrate-rec tt-migrate-rec-done"><span class="dashicons dashicons-yes-alt" aria-hidden="true"></span><span>' . esc_html__( 'Nitida Tables Pro can show wide table blocks as cards on phones without converting them.', 'nitida-tables' ) . ' <a href="' . esc_url( admin_url( 'admin.php?page=nitida-tables-core' ) ) . '">' . esc_html__( 'Open WordPress tables', 'nitida-tables' ) . '</a></span></div>';
+			} else {
+				echo '<div class="tt-migrate-rec tt-migrate-rec-todo"><span class="dashicons dashicons-lightbulb" aria-hidden="true"></span><span>' . esc_html__( 'On phones the columns of wide tables get squeezed. Nitida Tables Pro shows them as cards on small screens and adds search and sorting, without changing your posts.', 'nitida-tables' ) . ' <a href="' . esc_url( CoreNotice::pro_url() ) . '" target="_blank" rel="noopener">' . esc_html__( 'Learn about Pro', 'nitida-tables' ) . '</a></span></div>';
+			}
 		}
 		echo '</div></section>';
 	}

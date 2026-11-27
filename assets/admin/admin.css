@@ -368,6 +368,8 @@ textarea.tt-input { resize: vertical; }
 .tt-migrate-rec-warn { background: #fffaeb; border-color: #fde9b0; }
 .tt-migrate-rec-warn .dashicons { color: #f79009; }
 .tt-msrc-advice { margin: 0 0 14px; line-height: 1.55; }
+.tt-core-posts { list-style: disc; margin-block: 0 12px; margin-inline: 20px 0; }
+.tt-core-posts li { margin-block: 0 4px; }
 .tt-migrate-take { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0 0 14px; padding: 12px 14px; border: 1px solid var(--tt-line); border-radius: 10px; background: #fafbfd; }
 .tt-migrate-take-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .tt-switch { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px; padding: 3px 12px 3px 3px; border: 1px solid #d0d5dd; border-radius: 99px; background: #fff; cursor: pointer; font: inherit; font-size: 12.5px; font-weight: 600; color: #475467; }
@@ -449,3 +451,9 @@ textarea.tt-input { resize: vertical; }
 .tt-grid td.tt-sel .tt-cell { background: transparent; }
 .tt-gridscroll.is-ranging .tt-cell { user-select: none; -webkit-user-select: none; cursor: cell; }
 @media (max-width: 782px) { .tt-helpline { font-size: 12px; } }
+
+/* Image columns: "Choose image" button inside the cell (empty cell, hover or focus). */
+.tt-grid td .tt-imgbtn { display: none; position: absolute; inset-inline-end: 6px; top: 50%; transform: translateY(-50%); z-index: 1; padding: 2px 8px; border: 1px solid #c3c8d4; border-radius: 6px; background: #fff; color: var(--tt-accent); font-size: 12px; line-height: 1.6; cursor: pointer; }
+.tt-grid td.is-blank .tt-imgbtn, .tt-grid td:hover .tt-imgbtn, .tt-grid td:focus-within .tt-imgbtn { display: block; }
+.tt-grid td .tt-imgbtn:hover { background: #f2f6ff; }
+.tt-grid td .tt-imgbtn:focus-visible { outline: 2px solid var(--tt-accent); outline-offset: 1px; }

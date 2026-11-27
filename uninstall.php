@@ -20,6 +20,12 @@ delete_metadata( 'user', 0, 'nitida_tables_core_notice_dismissed', '', true );
 delete_option( 'nitida_tables_migrations' );
 delete_option( 'nitida_tables_migrate_scan_v' );
 delete_metadata( 'user', 0, 'nitida_tables_migrate_notice_dismissed', '', true );
+delete_transient( 'nitida_tables_core_convert' );
+delete_option( 'nitida_tables_welcome' );
+delete_option( 'nitida_tables_guide_on' );
+foreach ( array( 'nitida_tables_guide_hidden', 'nitida_tables_guide_done', 'nitida_tables_guide_phone' ) as $nitida_tables_meta ) {
+	delete_metadata( 'user', 0, $nitida_tables_meta, '', true );
+}
 
 $nitida_tables_settings = get_option( 'nitida_tables_settings', array() );
 if ( ! is_array( $nitida_tables_settings ) || empty( $nitida_tables_settings['delete_on_uninstall'] ) ) {

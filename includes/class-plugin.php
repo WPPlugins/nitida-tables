@@ -30,6 +30,17 @@ final class Plugin {
 		add_filter( 'plugin_action_links_' . plugin_basename( NITIDA_TABLES_FILE ), array( __CLASS__, 'action_links' ) );
 	}
 
+	/**
+	 * Activation: remember to greet the user once on the Plugins screen. Nothing else happens (no redirect).
+	 *
+	 * @param bool $network_wide Activated for the whole network.
+	 */
+	public static function activate( $network_wide = false ) {
+		if ( $network_wide ) { return; }
+		update_option( 'nitida_tables_welcome', 1, false );
+		update_option( 'nitida_tables_guide_on', 1, false );
+	}
+
 	public static function register_shortcodes() {
 		add_shortcode( 'nitida_table', array( Renderer::class, 'shortcode' ) );
 	}
@@ -53,6 +64,9 @@ final class Plugin {
 
 	public static function action_links( $links ) {
 		if ( current_user_can( Settings::capability() ) ) {
+			if ( class_exists( '\\NitidaTables\\Onboarding' ) && Onboarding::wanted() ) {
+				array_unshift( $links, '<a href="' . esc_url( Onboarding::guide_url() ) . '">' . esc_html__( 'Get started', 'nitida-tables' ) . '</a>' );
+			}
 			array_unshift( $links, '<a href="' . esc_url( admin_url( 'admin.php?page=nitida-tables' ) ) . '">' . esc_html__( 'Tables', 'nitida-tables' ) . '</a>' );
 		}
 		return $links;

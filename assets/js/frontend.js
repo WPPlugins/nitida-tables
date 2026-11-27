@@ -68,7 +68,7 @@
 		};
 		var text = function (r) {
 			var s = r.ttText; /* Kept on the element as a property: no attribute writes, no style recalculation. */
-			if (s === undefined) { s = fold(r.textContent); s = s + ' ' + s.replace(/update\s*/g, 'u') + ' ' + plain(s); r.ttText = s; }
+			if (s === undefined) { s = fold(r.textContent + ' ' + [].map.call(r.getElementsByTagName('img'), function (i) { return i.alt; }).join(' ')); s = s + ' ' + s.replace(/update\s*/g, 'u') + ' ' + plain(s); r.ttText = s; }
 			return s;
 		};
 		/* Search, then extra filters (Nitida Tables Pro), then listeners (pagination) see the matching rows in order. */
@@ -164,6 +164,7 @@
 			var add = function (v, txt) { var o = document.createElement('option'); o.value = v; o.textContent = txt; sel.appendChild(o); };
 			add('', by + ': ' + A('data-sort-order', 'Original order'));
 			sorts.forEach(function (th, i) {
+				if (th.classList.contains('tt-show--wide')) { return; } /* Not shown in cards: no entry in the phone menu. */
 				var l = th.textContent.replace(/\s+/g, ' ').trim();
 				add(i + ':ascending', A('data-sort-asc', '%s, ascending').replace('%s', l));
 				add(i + ':descending', A('data-sort-desc', '%s, descending').replace('%s', l));

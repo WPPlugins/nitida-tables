@@ -22,7 +22,8 @@ final class Store {
 
 	const POST_TYPE = 'nitida_table';
 	const INDEX     = 'nitida_tables_index';
-	const COL_TYPES = array( 'auto', 'text', 'number', 'date', 'link', 'key' );
+	const COL_TYPES = array( 'auto', 'text', 'number', 'date', 'link', 'key', 'image', 'button' );
+	const COL_SHOW  = array( 'all', 'wide', 'phone' );
 
 	/* ---------------------------------------------------------------------
 	 * Pure helpers (unit tested)
@@ -67,7 +68,8 @@ final class Store {
 			'search_min'        => (int) Settings::get( 'search_min' ),
 			'sortable'          => (int) Settings::get( 'sortable' ),
 			'extra_css_classes' => '',
-			'column_types'      => array(), // Per column: auto, text, number, date, link, key.
+			'column_types'      => array(), // Per column: auto, text, number, date, link, key, image, button.
+			'column_show'       => array(), // Per column: all, wide (table only), phone (cards only).
 		);
 	}
 
@@ -82,11 +84,14 @@ final class Store {
 			'sortable'          => isset( $opt['sortable'] ) ? (int) (bool) $opt['sortable'] : $d['sortable'],
 			'extra_css_classes' => isset( $opt['extra_css_classes'] ) ? trim( preg_replace( '/[^A-Za-z0-9_\- ]/', '', (string) $opt['extra_css_classes'] ) ) : '',
 			'column_types'      => array(),
+			'column_show'       => array(),
 		);
+		$show  = ( isset( $opt['column_show'] ) && is_array( $opt['column_show'] ) ) ? array_values( $opt['column_show'] ) : array();
 		$types = ( isset( $opt['column_types'] ) && is_array( $opt['column_types'] ) ) ? array_values( $opt['column_types'] ) : array();
-		$n     = null === $cols ? count( $types ) : (int) $cols;
+		$n     = null === $cols ? max( count( $types ), count( $show ) ) : (int) $cols;
 		for ( $i = 0; $i < $n; $i++ ) {
 			$out['column_types'][] = ( isset( $types[ $i ] ) && in_array( $types[ $i ], self::COL_TYPES, true ) ) ? $types[ $i ] : 'auto';
+			$out['column_show'][]  = ( isset( $show[ $i ] ) && in_array( $show[ $i ], self::COL_SHOW, true ) ) ? $show[ $i ] : 'all';
 		}
 		return $out;
 	}

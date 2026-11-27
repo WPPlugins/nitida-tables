@@ -44,8 +44,18 @@ final class Renderer {
 		return (bool) preg_match( '/^[-+\x{2212}]?[$€£¥₺]?\s?(\d{1,3}([.,\s]\d{3})+|\d+)([.,]\d+)?\s?%?$/u', $s );
 	}
 
+	/** Bare image URL: http(s), a known image extension, optional query string. */
+	const IMAGE_URL = '#^https?://[^\s<>"\']+\.(?:jpe?g|png|gif|webp|avif|svg)(?:\?[^\s<>"\']*)?$#i';
+
+	/** Is the cell an image: a bare image URL or an <img> tag? */
+	public static function looks_like_image( $s ) {
+		$s = trim( (string) $s );
+		if ( preg_match( '/^(?:<a\b[^>]*>\s*)?<img\s[^>]*\bsrc\s*=/i', $s ) ) { return true; }
+		return (bool) preg_match( self::IMAGE_URL, html_entity_decode( $s, ENT_QUOTES ) );
+	}
+
 	/**
-	 * Column kind: title (first column), key, number, date, link or text.
+	 * Column kind: title (first column), key, number, date, link, image, button or text.
 	 * $type is the per-column setting; 'auto' detects from the cells (80% rule).
 	 *
 	 * @param string[] $cells Visible data cells of the column.
@@ -57,6 +67,7 @@ final class Renderer {
 		if ( ! $vals ) { return 'text'; }
 		$need = count( $vals ) * 0.8;
 		$link = count( array_filter( $vals, function ( $v ) { return false !== stripos( $v, '<a ' ); } ) );
+		if ( count( array_filter( $vals, array( __CLASS__, 'looks_like_image' ) ) ) >= $need ) { return 'image'; }
 		if ( $link >= $need ) { return 'link'; }
 		if ( count( array_filter( $vals, array( __CLASS__, 'looks_like_date' ) ) ) >= $need ) { return 'date'; }
 		if ( count( array_filter( $vals, array( __CLASS__, 'looks_like_number' ) ) ) >= $need ) { return 'number'; }
@@ -74,6 +85,75 @@ final class Renderer {
 		$v = wp_kses_post( $v );
 		if ( false !== strpos( $v, "\n" ) ) { $v = nl2br( $v ); }
 		return $v;
+	}
+
+	/**
+	 * Image cell: every <img> (or a bare image URL) is rebuilt from a short allow list, so the output is safe whatever was
+	 * stored: src (http/https/relative), alt, width, height and the wp-image-ID class. Adds lazy loading, async decoding and,
+	 * when the attachment exists, srcset and sizes. Other markup in the cell (for example a surrounding link) is kept.
+	 *
+	 * @param string $html         Cell HTML (already through wp_kses_post).
+	 * @param string $fallback_alt Alt text for a bare URL (for example the row title).
+	 */
+	public static function image_cell( $html, $fallback_alt = '' ) {
+		$html = trim( (string) $html );
+		if ( '' === $html ) { return ''; }
+		$plain = html_entity_decode( $html, ENT_QUOTES );
+		if ( preg_match( self::IMAGE_URL, $plain ) ) {
+			return self::image_tag( array( 'src' => $plain, 'alt' => $fallback_alt ) );
+		}
+		return (string) preg_replace_callback(
+			'/<img\b[^>]*>/i',
+			function ( $m ) {
+				$a = array();
+				if ( preg_match_all( '/([a-zA-Z][a-zA-Z0-9_-]*)\s*=\s*(?:"([^"]*)"|\'([^\']*)\')/', $m[0], $p, PREG_SET_ORDER ) ) {
+					foreach ( $p as $x ) { $a[ strtolower( $x[1] ) ] = html_entity_decode( isset( $x[3] ) && '' !== $x[3] ? $x[3] : $x[2], ENT_QUOTES ); }
+				}
+				return self::image_tag( $a );
+			},
+			$html
+		);
+	}
+
+	/** One safe <img> from raw attributes (src, alt, width, height, class). '' when the source is not a web URL. */
+	public static function image_tag( array $a ) {
+		$src = isset( $a['src'] ) ? esc_url( trim( (string) $a['src'] ), array( 'http', 'https' ) ) : '';
+		if ( '' === $src ) { return ''; }
+		$id  = ( isset( $a['class'] ) && preg_match( '/(?:^|\s)wp-image-(\d+)(?:\s|$)/', (string) $a['class'], $m ) ) ? (int) $m[1] : 0;
+		$w   = isset( $a['width'] ) && ctype_digit( (string) $a['width'] ) && (int) $a['width'] > 0 ? (int) $a['width'] : 0;
+		$h   = isset( $a['height'] ) && ctype_digit( (string) $a['height'] ) && (int) $a['height'] > 0 ? (int) $a['height'] : 0;
+		$tag = '<img src="' . $src . '" alt="' . esc_attr( isset( $a['alt'] ) ? trim( (string) $a['alt'] ) : '' ) . '"'
+			. ( $w && $h ? ' width="' . $w . '" height="' . $h . '"' : '' )
+			. ( $id ? ' class="wp-image-' . $id . '"' : '' )
+			. ' loading="lazy" decoding="async">';
+		if ( $id && $w && $h && function_exists( 'wp_img_tag_add_srcset_and_sizes_attr' ) ) {
+			$tag = wp_img_tag_add_srcset_and_sizes_attr( $tag, 'the_content', $id );
+		}
+		return $tag;
+	}
+
+	/**
+	 * Button cell: a link stays a link (rel and target as stored, nothing added); a bare URL becomes a link with the
+	 * column header as text. Anything else is left as plain text. The button look comes from the stylesheet.
+	 *
+	 * @param string $html  Cell HTML (already through wp_kses_post).
+	 * @param string $label Link text for a bare URL.
+	 */
+	public static function button_cell( $html, $label = '' ) {
+		$html = trim( (string) $html );
+		$url  = html_entity_decode( $html, ENT_QUOTES );
+		if ( preg_match( '#^https?://[^\s<>"\']+$#i', $url ) ) {
+			$href = esc_url( $url, array( 'http', 'https' ) );
+			if ( '' !== $href ) { return '<a href="' . $href . '">' . esc_html( '' !== $label ? $label : __( 'Open', 'nitida-tables' ) ) . '</a>'; }
+		}
+		return $html;
+	}
+
+	/** Kind-specific cell markup (image and button columns); other kinds are returned as they are. */
+	public static function kind_html( $html, $kind, $label = '', $fallback_alt = '' ) {
+		if ( 'image' === $kind ) { return self::image_cell( $html, $fallback_alt ); }
+		if ( 'button' === $kind ) { return self::button_cell( $html, $label ); }
+		return $html;
 	}
 
 	/**
@@ -118,6 +198,7 @@ final class Renderer {
 		}
 
 		$kinds  = array();
+		$shows  = array(); // Per visible column: all, wide or phone.
 		$labels = array();
 		$heads  = array();
 		foreach ( $cols as $i => $c ) {
@@ -126,6 +207,7 @@ final class Renderer {
 			if ( $hc ) { $raw = (string) $data[0][ $hc[1] ]; }
 			if ( $head && Merge::is_placeholder( $raw ) ) { $raw = ''; } // Orphan placeholder: an empty header cell.
 			$heads[ $i ]  = $hc ? '' : trim( (string) call_user_func( $cell, $raw ) );
+			$shows[ $i ]  = $opt['column_show'][ $c ];
 			$kind         = self::column_kind( $opt['column_types'][ $c ], $i, array_column( $flat, $c ) );
 			/**
 			 * Filters the kind of a column (title, key, number, date, link, text).
@@ -145,6 +227,7 @@ final class Renderer {
 			 */
 			$labels[ $i ] = (string) apply_filters( 'nitida_tables_cell_label', trim( wp_strip_all_tags( $raw ) ), $i, $t );
 		}
+		$show_class = function ( $i ) use ( $shows ) { return 'all' === $shows[ $i ] ? array() : array( 'tt-show--' . $shows[ $i ] ); };
 
 		// The same table can appear more than once on a page: the repeats get unique ids (-2, -3) after the body cache.
 		$inst = 1;
@@ -194,7 +277,7 @@ final class Renderer {
 		 * @param array  $ctx   Render context.
 		 * @param array  $info  Visible columns, kinds, labels, header cells and data rows.
 		 */
-		$info  = array( 'cols' => $cols, 'kinds' => $kinds, 'labels' => $labels, 'heads' => $heads, 'rows' => $flat );
+		$info  = array( 'cols' => $cols, 'kinds' => $kinds, 'show' => $shows, 'labels' => $labels, 'heads' => $heads, 'rows' => $flat );
 		$html .= (string) apply_filters( 'nitida_tables_before_table', '', $t, $ctx, $info );
 		if ( ! $vspan && $opt['search_min'] > 0 && $n >= $opt['search_min'] ) {
 			$html .= '<div class="nitida-table__bar"><input type="search" class="nitida-table__search" placeholder="' . esc_attr( $str['search'] ) . '" aria-label="' . esc_attr( $str['search'] ) . '" aria-controls="' . esc_attr( $tid ) . '" autocomplete="off">';
@@ -208,8 +291,8 @@ final class Renderer {
 			$html .= '<thead role="rowgroup"><tr role="row">';
 			foreach ( $cols as $i => $c ) {
 				if ( isset( $sp['covered'][0][ $c ] ) ) { continue; }
-				$ta = array( 'scope' => 'col', 'role' => 'columnheader', 'class' => array( 'tt-col--' . $kinds[ $i ] ) );
-				if ( $opt['sortable'] && ! $vspan ) { $ta['aria-sort'] = 'none'; }
+				$ta = array( 'scope' => 'col', 'role' => 'columnheader', 'class' => array_merge( array( 'tt-col--' . $kinds[ $i ] ), $show_class( $i ) ) );
+				if ( $opt['sortable'] && ! $vspan && ! in_array( $kinds[ $i ], array( 'image', 'button' ), true ) ) { $ta['aria-sort'] = 'none'; }
 				$ta['data-col'] = $i;
 				if ( isset( $sp['anchors'][0][ $c ] ) && $sp['anchors'][0][ $c ]['cs'] > 1 ) { $ta['colspan'] = $sp['anchors'][0][ $c ]['cs']; }
 				/**
@@ -236,7 +319,7 @@ final class Renderer {
 		 * @param array $info Visible columns, kinds, labels, header cells and data rows.
 		 */
 		$body_rows = array_values( (array) apply_filters( 'nitida_tables_body_rows', $rows, $t, $ctx, $info ) );
-		$ckey      = self::body_cache_key( $t, $ctx, $body_rows, $cols, $kinds, $labels, $badge, $merged ? $sp : null );
+		$ckey      = self::body_cache_key( $t, $ctx, $body_rows, $cols, $kinds, $labels, $badge, $merged ? $sp : null, $shows );
 		$cached    = '' !== $ckey ? get_transient( $ckey ) : false;
 		if ( is_string( $cached ) && '' !== $cached ) {
 			$html .= $cached . '</tbody></table></div>';
@@ -277,16 +360,16 @@ final class Renderer {
 						if ( $cv[0] !== $rdi && $cv[1] === $c && isset( $data[ $cv[0] ][ $c ] ) ) {
 							$araw = (string) $data[ $cv[0] ][ $c ];
 							if ( false !== strpos( $araw, '[' ) ) { $dynamic = true; }
-							$cp = array( 'role' => 'cell', 'class' => array( 'tt-col--' . $kinds[ $i ], 'tt-span-copy' ), 'data-col' => $i );
+							$cp = array( 'role' => 'cell', 'class' => array_merge( array( 'tt-col--' . $kinds[ $i ], 'tt-span-copy' ), $show_class( $i ) ), 'data-col' => $i );
 							if ( '' !== $labels[ $i ] ) { $cp['data-label'] = $labels[ $i ]; }
-							$body .= '<td' . self::attrs( $cp ) . '>' . trim( (string) call_user_func( $cell, $araw ) ) . '</td>';
+							$body .= '<td' . self::attrs( $cp ) . '>' . self::kind_html( trim( (string) call_user_func( $cell, $araw ) ), $kinds[ $i ], $labels[ $i ] ) . '</td>';
 						}
 						continue;
 					}
 					if ( $merged && Merge::is_placeholder( $raw ) ) { $raw = ''; }
 					if ( ! $dynamic && false !== strpos( $raw, '[' ) ) { $dynamic = true; } // Shortcodes can change per request.
-					$v   = trim( (string) call_user_func( $cell, $raw ) );
-					$ca  = array( 'role' => 'cell', 'class' => array( 'tt-col--' . $kinds[ $i ] ) );
+					$v   = self::kind_html( trim( (string) call_user_func( $cell, $raw ) ), $kinds[ $i ], $labels[ $i ], ( $i > 0 && isset( $row[ $cols[0] ] ) ) ? trim( wp_strip_all_tags( (string) $row[ $cols[0] ] ) ) : '' );
+					$ca  = array( 'role' => 'cell', 'class' => array_merge( array( 'tt-col--' . $kinds[ $i ] ), $show_class( $i ) ) );
 					if ( '' !== $labels[ $i ] ) { $ca['data-label'] = $labels[ $i ]; }
 					if ( 0 === $ri && 0 === $i && '' !== $badge ) { $ca['data-highlight'] = $badge; }
 					$ca['data-col'] = $i;
@@ -466,7 +549,7 @@ final class Renderer {
 	const CACHE_PER_TABLE = 6;       // Variants per table (for example a page in two languages).
 
 	/** Transient name for the body, or '' when this render must not be cached. */
-	public static function body_cache_key( array $t, array $ctx, array $body_rows, array $cols, array $kinds, array $labels, $badge, $spans = null ) {
+	public static function body_cache_key( array $t, array $ctx, array $body_rows, array $cols, array $kinds, array $labels, $badge, $spans = null, array $shows = array() ) {
 		$id      = isset( $t['id'] ) ? (int) $t['id'] : 0;
 		$context = isset( $ctx['context'] ) ? (string) $ctx['context'] : '';
 		if ( $id <= 0 || ! in_array( $context, array( 'shortcode', 'block', 'compat' ), true ) || isset( $ctx['cell'] ) ) { return ''; }
@@ -494,6 +577,7 @@ final class Renderer {
 		 */
 		$salt = (string) apply_filters( 'nitida_tables_render_cache_salt', '', $t, $ctx );
 		$key = array( NITIDA_TABLES_VERSION, $body_rows, $cols, $kinds, $labels, (string) $badge, $salt );
+		if ( $shows ) { $key[] = $shows; }
 		if ( $spans ) { $key[] = $spans; }
 		$sig = md5( serialize( $key ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_serialize -- only hashed.
 		return 'nitida_tables_body_' . $id . '_' . $sig;

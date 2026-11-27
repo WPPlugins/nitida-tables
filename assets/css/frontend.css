@@ -12,6 +12,7 @@
 	--tt-hover: #f7f9fd;
 	--tt-ok: #0f6e4e;
 	--tt-ok-bg: #e3f5ec;
+	--tt-on-accent: #fff; /* Text on the accent color (buttons). */
 	--tt-radius: 12px;
 	container: nitidatable / inline-size;
 	margin: 1.2em 0 1.8em;
@@ -19,6 +20,7 @@
 	line-height: 1.5;
 }
 .nitida-table, .nitida-table *, .nitida-table *::before, .nitida-table *::after { box-sizing: border-box; }
+@supports (color: oklch(from red l c h)) { .nitida-table { --tt-on-accent: oklch(from var(--tt-accent) clamp(0, (0.6 - l) * 1000, 1) 0 0); } }
 @media (prefers-color-scheme: dark) {
 	.nitida-table.nitida-table--dark-auto { --tt-border: #2c3341; --tt-line: #252b37; --tt-head: #1c212b; --tt-bg: #151920; --tt-text: #e6e9ef; --tt-muted: #98a2b3; --tt-hover: #1b2029; --tt-ok: #5fd4a0; --tt-ok-bg: #143327; --tt-link: color-mix(in srgb, var(--tt-accent) 60%, #fff); }
 	.nitida-table.nitida-table--dark-auto.nitida-table--style-minimal { --tt-bg: transparent; --tt-text: currentColor; --tt-hover: color-mix(in srgb, currentColor 7%, transparent); }
@@ -64,6 +66,18 @@
 .nitida-table .nitida-table__table td.tt-col--date { font-variant-numeric: tabular-nums; white-space: nowrap !important; }
 .nitida-table .nitida-table__table td.tt-col--link a { display: inline-block; padding: 2px 10px; border: 1px solid var(--tt-border); border-radius: 999px; font-size: 13px; text-decoration: none; white-space: nowrap; color: var(--tt-link); }
 .nitida-table .nitida-table__table td.tt-col--link a:hover { background: var(--tt-accent-soft); border-color: var(--tt-accent); }
+.nitida-table .nitida-table__table td img { max-width: 100%; height: auto; }
+/* Image columns: capped height in the table (the width attribute only reserves space until the file loads). */
+.nitida-table .nitida-table__table td.tt-col--image img { display: block; width: auto; height: auto; max-width: 100%; max-height: 120px; object-fit: contain; border-radius: 6px; }
+/* Button columns: a link in the cell looks like a button. */
+.nitida-table .nitida-table__table td.tt-col--button a {
+	display: inline-flex; align-items: center; justify-content: center; min-height: 36px; margin: 0 0 4px; margin-inline-end: 6px; padding: 6px 16px; border-radius: 999px;
+	background: var(--tt-accent) !important; color: var(--tt-on-accent) !important; font-size: 14px; font-weight: 600; line-height: 1.3; text-decoration: none !important; white-space: nowrap;
+}
+.nitida-table .nitida-table__table td.tt-col--button a:hover { background: color-mix(in srgb, var(--tt-accent) 85%, #000) !important; }
+.nitida-table .nitida-table__table td.tt-col--button a:focus-visible { outline: 2px solid var(--tt-accent); outline-offset: 2px; }
+/* "Show on" a column: phone-only columns are hidden in the table (card mode shows them again below). */
+.nitida-table .nitida-table__table .tt-show--phone { display: none !important; }
 .nitida-table .nitida-table__table td[data-highlight]::after {
 	content: attr(data-highlight); display: inline-block; margin-inline-start: 8px; padding: 1px 8px; border-radius: 999px;
 	background: var(--tt-ok-bg); color: var(--tt-ok); font-size: 11px; font-weight: 700; line-height: 1.6; vertical-align: 1px; white-space: nowrap;
@@ -112,6 +126,14 @@
 	.nitida-table:not(.nitida-table--no-cards) .nitida-table__table tr[hidden] { display: none !important; }
 	.nitida-table:not(.nitida-table--no-cards) .nitida-table__table td { display: table !important; table-layout: fixed; background: none !important; padding: 5px 0 !important; border: 0 !important; overflow-wrap: anywhere; white-space: normal !important; }
 	.nitida-table:not(.nitida-table--no-cards) .nitida-table__table td::before { content: attr(data-label); display: table-cell; width: 42%; padding-inline-end: 3%; vertical-align: top; color: var(--tt-muted); font-size: 13px; font-weight: 500; line-height: 1.5; overflow-wrap: anywhere; }
+	.nitida-table:not(.nitida-table--no-cards) .nitida-table__table td.tt-show--phone { display: table !important; }
+	/* Cards are a column: the image comes first at its own size (never wider than the card, at most 180px tall), a button fills the card width. */
+	.nitida-table:not(.nitida-table--no-cards) .nitida-table__table tr { display: flex !important; flex-direction: column; }
+	.nitida-table:not(.nitida-table--no-cards) .nitida-table__table td.tt-col--image { display: block !important; order: -1; padding: 0 0 8px !important; }
+	.nitida-table:not(.nitida-table--no-cards) .nitida-table__table td.tt-col--image::before, .nitida-table:not(.nitida-table--no-cards) .nitida-table__table td.tt-col--button::before { content: none; }
+	.nitida-table:not(.nitida-table--no-cards) .nitida-table__table td.tt-col--image img { max-height: 180px; }
+	.nitida-table:not(.nitida-table--no-cards) .nitida-table__table td.tt-col--button { display: block !important; }
+	.nitida-table:not(.nitida-table--no-cards) .nitida-table__table td.tt-col--button a { display: flex; width: 100%; min-height: 44px; margin: 2px 0 4px; }
 	.nitida-table:not(.nitida-table--no-cards) .nitida-table__table td.tt-span-copy { display: table !important; }
 	.nitida-table:not(.nitida-table--no-cards) .nitida-table__table td:empty { display: none !important; }
 	.nitida-table:not(.nitida-table--no-cards) .nitida-table__table td:not([data-label]) { display: block !important; }
@@ -120,6 +142,7 @@
 	.nitida-table:not(.nitida-table--no-cards) .nitida-table__table td.tt-col--title { display: block !important; }
 	.nitida-table:not(.nitida-table--no-cards) .nitida-table__table td.tt-col--key { font-size: 16px !important; white-space: normal !important; }
 	.nitida-table:not(.nitida-table--no-cards) .nitida-table__table tbody tr:hover td { background: none !important; }
+	.nitida-table:not(.nitida-table--no-cards) .nitida-table__table td.tt-show--wide { display: none !important; }
 	/* Cards outside the screen skip layout and paint until they come near: long tables stay fast on phones. */
 	.nitida-table:not(.nitida-table--no-cards) .nitida-table__table tbody tr { content-visibility: auto; contain-intrinsic-size: auto var(--tt-card-h, 13rem); }
 	.nitida-table:not(.nitida-table--no-cards) .nitida-table__empty { border: 1px solid var(--tt-border); border-radius: var(--tt-radius); }

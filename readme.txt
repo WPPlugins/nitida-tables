@@ -4,7 +4,7 @@ Tags: table, responsive table, table builder, data table, mobile table
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.1
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,7 +14,7 @@ Lightweight tables that stay readable on phones. Rows turn into cards, with inst
 
 Most table plugins make you scroll sideways on a phone. Nitida Tables turns every row into a readable card on small screens, so visitors see the whole row at once: the first column becomes the card title and every other cell is shown with its column name.
 
-It is fast, too. There is no jQuery and no big data-table library on your pages: the front end is one small stylesheet and one small script, about 7 KB together when compressed.
+It is fast, too. There is no jQuery and no big data-table library on your pages: the front end is one small stylesheet and one small script, under 8 KB together when compressed.
 
 = Responsive tables that stay readable on phones =
 
@@ -30,6 +30,8 @@ It is fast, too. There is no jQuery and no big data-table library on your pages:
 * **Formulas.** Start a cell with = to calculate: `=SUM(B2:B10)`, `=B2*C2`, `=IF(D2>100,"Yes","No")`. Cell addresses work like a spreadsheet (A1 is the first cell of the header row), and functions include SUM, AVERAGE, MIN, MAX, COUNT, ROUND, IF and FIXED.
 * **Merged cells.** Select cells and choose Merge cells. On phones the merged value shows in every card it covers. Tables moved from TablePress keep their merged cells and formulas.
 * **Column types.** Auto-detected or set by hand: text, number, date, link, or a highlighted key value that is easy to copy.
+* **Images and buttons.** Pick images from the Media Library for product lists, team pages and catalogs. On phones the image sits at the top of each card. Button columns turn links into clear buttons, for example Buy, Download or Book.
+* **Choose what shows on phones.** Show a column everywhere, only in the wide table or only in the phone cards, so wide tables stay short and readable on small screens.
 * **Highlight the first row.** Mark the newest item with a small "Latest" badge.
 * **Live preview.** See the desktop and the phone layout before you save.
 * **Revisions.** Every save is kept; restore any earlier version in one click.
@@ -37,12 +39,13 @@ It is fast, too. There is no jQuery and no big data-table library on your pages:
 
 = Templates for pricing tables, schedules, specs and more =
 
-Start from one of 18 ready-made tables: pricing plans, a comparison of two options, product specs, an event schedule, a class timetable, opening hours, a restaurant menu, shipping rates, a size chart, league standings, an FAQ, a contact directory and more. Replace the sample rows with yours or paste them from Excel. See every template as a live table on [getnitida.com](https://getnitida.com/tables/templates/).
+Start from one of 34 ready-made tables: pricing plans, a comparison of two options, product specs, an event schedule, a class timetable, opening hours, a restaurant menu, shipping rates, a size chart, league standings, an FAQ, a contact directory, pros and cons, a product comparison with top picks, property listings, review scores, an employee directory, store locations, match fixtures, a transit timetable, a glossary and more. Replace the sample rows with yours or paste them from Excel. See every template as a live table on [getnitida.com](https://getnitida.com/tables/templates/).
 
 = Import from Excel, CSV and other table plugins =
 
 * **Import and export.** CSV, TSV, Excel (.xlsx), HTML and JSON in; CSV and JSON out.
 * **Migration assistant.** Nitida Tables finds tables made with TablePress, Ninja Tables, wpDataTables and Data Tables Generator by Supsystic, shows where each one is used and what carries over, and copies them. Turn on "Keep old shortcodes working" and existing posts show the Nitida copies without edits. The original tables are never changed, so you can switch back at any time.
+* **Convert WordPress table blocks.** Select a table block in the editor and click Convert to Nitida Table: the cells carry over and the table becomes searchable, sortable and readable on phones. The migration assistant lists the posts that still have table blocks.
 * **Backup and restore.** Download all tables as one JSON file and restore them on any site.
 
 = Works where you build your pages =
@@ -65,7 +68,7 @@ Nitida Tables does not track visitors, does not set cookies and makes no externa
 
 == Installation ==
 
-1. Install and activate the plugin.
+1. Install and activate the plugin. A short guide on the **Nitida Tables** screen walks you through the first steps.
 2. Go to **Nitida Tables > Add new**, or **Nitida Tables > Import** to bring in a CSV, Excel, HTML or JSON file (or your TablePress tables).
 3. Add the **Nitida Table** block to a post or page, or paste the shortcode shown in the table list.
 
@@ -82,6 +85,10 @@ Yes. Open Nitida Tables > From other plugins. Nitida Tables lists every table th
 = Will my TablePress tables keep working? =
 
 Yes. Import them under **Nitida Tables > Import**. The table numbers stay the same, so after you enable "Also handle [table id=N] shortcodes" in the settings, your existing posts show the Nitida Tables version without any edits. TablePress itself is not changed, so you can switch back at any time.
+
+= Can I convert the table blocks already in my posts? =
+
+Yes. Open the post, select the table block and click **Convert to Nitida Table** in the block toolbar. The cells, the header row and links carry over, and you can undo it right away. **Nitida Tables > From other plugins** lists the posts and pages that still have table blocks. If you would rather not change your posts, Nitida Tables Pro shows the existing table blocks as cards on phones as they are.
 
 = When do rows turn into cards? =
 
@@ -118,6 +125,15 @@ They stay in your database unless you enable "Delete all tables when the plugin 
 7. Match your theme: style, density, header color and dark mode, with a live preview.
 
 == Changelog ==
+
+= 1.2.0 =
+* New: image columns. Insert images from the Media Library or paste an image address. Images load lazily, Media Library images get the right size for each screen, and on phones the image sits at the top of each card. Their alt text is searchable.
+* New: button columns. Links show as buttons; a bare address gets the column name as its label.
+* New: "Show on" for every column: everywhere, only in the wide table, or only in the phone cards. Search still covers every column.
+* New: convert a WordPress table block into a Nitida table with one click in the block editor. The migration assistant lists the posts and pages that still have table blocks.
+* New: a short getting started guide on the Nitida Tables screen. It ticks off each step by itself and can be hidden.
+* New: 16 more templates, 34 in all: service price list, membership tiers, ticket prices, pros and cons, course curriculum, glossary, changelog by type, employee directory, store locations, match fixtures and results, transit timetable, holiday and closure calendar, product comparison and top picks, property listings, review scores and exchange rates.
+* Change: columns where almost every cell is an image are now detected as image columns. On phones that image moves to the top of the card, and these columns are not sortable.
 
 = 1.1.1 =
 * New: a "Sort by" menu on phones. When a table shows as cards, visitors can still sort it by any column.
